@@ -108,6 +108,15 @@ main{max-width:760px;margin:0 auto;padding:8px 20px calc(110px + env(safe-area-i
 .group{background:var(--card);border-radius:16px;overflow:hidden}
 .row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;text-align:left;border-bottom:.5px solid var(--line);min-height:56px}
 .row:last-child{border-bottom:0}
+.dbox{width:44px;height:44px;border-radius:10px;background:var(--fill);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dbox b{font-size:18px;font-weight:700}
+.dbox span{font-size:11px;color:var(--sub);margin-top:3px}
+.rdb{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;margin-right:5px;background:light-dark(#f1e4d6,#3a2a1c);color:light-dark(#6b4423,#e3c3a0);vertical-align:1px}
+.rcol{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.dk{font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:999px}
+.dk.ice{background:light-dark(#e6f1fb,#0c2a47);color:light-dark(#0c447c,#8cc4f5)}
+.dk.hot{background:light-dark(#fbeaf0,#4a1628);color:light-dark(#993556,#f4a6c0)}
+.rcol .score{line-height:1.1}
 .row[hidden],.mgrp[hidden]{display:none}
 .row .main{flex:1}
 .row .t{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -310,7 +319,7 @@ const won=n=>n==null||isNaN(n)?'–':'₩'+Math.round(n).toLocaleString('ko-KR')
 const r1=n=>Math.round(n*10)/10;
 const numOr=(v,d=null)=>{if(v===''||v==null)return d;const n=Number(String(v).replace(/,/g,''));return isNaN(n)?d:n};
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'');
-const sec=s=>{if(s==null||s==='')return null;if(typeof s==='number')return s;const m=String(s).trim().match(/^(\d+):(\d{1,2})$/);if(m)return +m[1]*60+ +m[2];const n=Number(s);return isNaN(n)?null:n};
+const sec=s=>{if(s==null||s==='')return null;if(typeof s==='number')return s;const t=String(s).trim().replace(/\s+/g,'');let m=t.match(/^(\d+)[:.'분](\d{1,2})초?$/);if(m)return +m[1]*60+ +m[2];m=t.match(/^(\d+)초$/);if(m)return +m[1];m=t.match(/^(\d+)분$/);if(m)return +m[1]*60;if(/^\d{3,4}$/.test(t)){const mm=+t.slice(0,-2),ss=+t.slice(-2);if(ss<60)return mm*60+ss}if(/^\d{1,2}$/.test(t))return +t;return null};
 const mmss=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
 const PH={};const pic=id=>id&&PH[id]?`<img src="${PH[id]}" alt="">`:BAG;
 const BAG='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18 10h28l4 10v32a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V20z"/><path d="M14 20h36M26 10l-2 10M38 10l2 10"/><ellipse cx="32" cy="38" rx="5" ry="7.5" transform="rotate(30 32 38)"/><path d="M29 44c2.8-2 3-7 6-9"/></svg>';
@@ -327,7 +336,7 @@ const DEF={heavy:25,grinder:'C3',rest:7,peak:30,voice:true,lastBackup:''};
 const MENU_DEF={
   tabs:[{id:'home',name:'HOME',show:true},{id:'beans',name:'원두',show:true},{id:'recipes',name:'레시피',show:true},{id:'brews',name:'기록',show:true},{id:'stats',name:'통계',show:true}],
   grinders:[{id:'A2',name:'페모북 A2',ratio:1.65,bump:8},{id:'C3',name:'타임모어 C3',ratio:0.58,bump:3}],
-  process:['Washed','Natural','Honey','Anaerobic'],
+  process:['Washed','Natural','Honey','White Honey','Yellow Honey','Red Honey','Black Honey','Pulped Natural','Anaerobic','Anaerobic Natural','Anaerobic Washed','Carbonic Maceration','Double Fermentation','Thermal Shock','Yeast Fermentation','Infused','Wet-hulled'],
   roast:['Light','Medium-Light','Medium','Medium-Dark','Dark'],
   countries:['Ethiopia','Kenya','Colombia','Panama','Guatemala','Costa Rica','Honduras','El Salvador','Nicaragua','Brazil','Peru','Bolivia','Ecuador','Mexico','Rwanda','Burundi','Tanzania','Uganda','Yemen','Indonesia','Papua New Guinea','China','Taiwan','India','Myanmar','Thailand','Vietnam','Jamaica','Hawaii'],
   varieties:['Gesha','Bourbon','Red Bourbon','Yellow Bourbon','Pink Bourbon','Typica','Caturra','Catuai','Castillo','Colombia','Pacas','Pacamara','Maragogipe','Mundo Novo','Villa Sarchi','SL28','SL34','Ruiru 11','Batian','Heirloom','74110','74158','Sidra','Wush Wush','Java','Laurina','Mokka','Catimor','Sarchimor','Tabi','Chiroso','Parainema','Marsellesa','Obata'],
@@ -394,7 +403,7 @@ async function putPhoto(blob){if(pdbReady)await pdbReady;if(!pdb)throw new Error
 async function delPhoto(id){if(!id)return;try{pdb&&await pDel(id)}catch(e){}if(PH[id]){URL.revokeObjectURL(PH[id]);delete PH[id]}}
 function usage(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LS))n+=(localStorage.getItem(k)||'').length*2}}catch(e){}return n}
 async function boot(){
-  try{const raw=localStorage.getItem(LS);if(raw){const d=JSON.parse(raw);S.beans=d.beans||[];S.recipes=d.recipes||[];S.brews=d.brews||[];S.set={...DEF,...(d.settings||{})};if(d.menu){S.menu={...clone(MENU_DEF),...d.menu};const h=S.menu.tabs.find(t=>t.id==='home');if(h&&h.name==='오늘')h.name='HOME'}}
+  try{const raw=localStorage.getItem(LS);if(raw){const d=JSON.parse(raw);S.beans=d.beans||[];S.recipes=d.recipes||[];S.brews=d.brews||[];S.set={...DEF,...(d.settings||{})};if(d.menu){S.menu={...clone(MENU_DEF),...d.menu};const h=S.menu.tabs.find(t=>t.id==='home');if(h&&h.name==='오늘')h.name='HOME';if(JSON.stringify(S.menu.process)==='["Washed","Natural","Honey","Anaerobic"]')S.menu.process=clone(MENU_DEF.process)}}
   }catch(e){toast('저장된 기록을 읽지 못했어요')}
   S.ok.beans=S.ok.recipes=S.ok.brews=1;render();
   pdbReady=(async()=>{let d;try{d=await openP()}catch(e){return null}pdb=d;try{
@@ -428,8 +437,10 @@ const sorted=a=>[...a].sort((x,y)=>(y.date||'').localeCompare(x.date||'')||(y.cr
 function curBean(){const open=S.beans.filter(b=>b.status==='마시는 중');const last=sorted(S.brews).find(x=>open.some(b=>b.id===x.beanId));return last?bean(last.beanId):open[0]||null}
 function lastRecipe(){const l=sorted(S.brews).find(x=>recipe(x.recipeId));return l?recipe(l.recipeId):S.recipes[0]||null}
 
-function brewRow(x){const b=bean(x.beanId),r=recipe(x.recipeId),c=usedClicks(x);
-  return`<button class="row" data-act="editBrew" data-id="${esc(x.id)}" data-s="${esc([b?.name,r?.name,x.note,x.memo,(x.tastes||[]).join(' '),x.drink,b?.roastery].filter(Boolean).join(' ').toLowerCase())}"><span class="thumb">${pic(b&&b.photo)}</span><span class="main"><span class="t">${esc(x.note||b?.name||'기록')}</span><span class="s">${esc(md(x.date))} · ${esc(b?.name||'원두 없음')}${r?' · '+esc(r.name):''}${c!=null?' · '+esc(grName(x.grinder))+' '+esc(c)+'클릭':''}${x.drink?' · '+esc(x.drink):''}</span></span><span class="score num">${x.score!=null&&x.score!==''?esc(x.score):''}</span></button>`}
+function brewRow(x,mode){const b=bean(x.beanId),r=recipe(x.recipeId);const ra=roastAt(x)??x.roastDays;const d=pd(x.date);
+  const lead=mode==='date'?`<span class="dbox"><b class="num">${d?d.getDate():'–'}</b><span>${d?'일월화수목금토'[d.getDay()]:''}</span></span>`:`<span class="thumb">${pic(b&&b.photo)}</span>`;
+  const sub=[b?.name||'원두 없음',r?.name].filter(Boolean).join(' · ');
+  return`<button class="row" data-act="editBrew" data-id="${esc(x.id)}" data-s="${esc([b?.name,r?.name,x.note,x.memo,(x.tastes||[]).join(' '),x.drink,b?.roastery].filter(Boolean).join(' ').toLowerCase())}">${lead}<span class="main"><span class="t">${esc(x.note||b?.name||'기록')}</span><span class="s">${ra!=null?`<span class="rdb num">${esc(ra)}일</span>`:''}${esc(sub)}</span></span><span class="rcol">${x.drink?`<span class="dk ${x.drink==='ICE'?'ice':'hot'}">${esc(x.drink)}</span>`:''}<span class="score num">${x.score!=null&&x.score!==''?esc(x.score):''}</span></span></button>`}
 
 function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 function homeBeans(){const open=S.beans.filter(b=>b.status==='마시는 중').sort((a,b)=>a.id<b.id?-1:1);const rnd=seeded('cn'+today());for(let i=open.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[open[i],open[j]]=[open[j],open[i]]}return open}
@@ -491,7 +502,7 @@ function vBrews(){
   }else{
     if(!all.length)h+='<div class="empty"><b>기록이 없어요</b>커피를 내린 뒤 + 버튼을 눌러 기록하세요.</div>';
     else h+=`<input class="search" id="q" type="search" placeholder="원두, 레시피, 맛, 한줄평 검색" aria-label="기록 검색" value="${esc(S.q||'')}"><div class="empty" id="qempty" hidden style="margin-top:12px">찾는 기록이 없어요.</div>`;
-    let cur='';all.forEach(x=>{const k=(x.date||'').slice(0,7);if(k!==cur){if(cur)h+='</div></div>';cur=k;const [y,mm]=k.split('-');h+=`<div class="mgrp"><div class="sec"><h3>${k?esc(y)+'년 '+Number(mm)+'월':'날짜 없음'}</h3></div><div class="group">`}h+=brewRow(x)});if(cur)h+='</div></div>';
+    let cur='';all.forEach(x=>{const k=(x.date||'').slice(0,7);if(k!==cur){if(cur)h+='</div></div>';cur=k;const [y,mm]=k.split('-');h+=`<div class="mgrp"><div class="sec"><h3>${k?esc(y)+'년 '+Number(mm)+'월':'날짜 없음'}</h3></div><div class="group">`}h+=brewRow(x,'date')});if(cur)h+='</div></div>';
   }
   return h+`<button class="addfab" data-act="newBrew" aria-label="기록 추가">${PLUS}</button>`;
 }
@@ -523,6 +534,8 @@ const fld=(label,name,val,type='text',extra='')=>`<label class="f"><span>${label
 const segF=(name,opts,val)=>`<div class="seg" role="radiogroup">${opts.map(o=>`<button type="button" data-act="segPick" data-name="${name}" data-v="${esc(o[0])}" aria-pressed="${String(val)===String(o[0])}">${esc(o[1])}</button>`).join('')}</div><input type="hidden" name="${name}" value="${esc(val??'')}">`;
 const mchips=(name,opts,sel,add=true,ph='직접 입력 후 Enter')=>{sel=sel||[];const all=[...new Set([...sel,...opts].filter(Boolean))];
   return`<div class="mc"><input type="hidden" name="${name}" value="${esc(JSON.stringify(sel))}">${add?`<input class="mcq" data-mcq="${name}" placeholder="${esc(all.length>10?'검색하거나 '+ph:ph)}" enterkeyhint="done" autocomplete="off">`:''}<div class="chips mcl" data-mcl="${name}">${all.map(o=>`<button type="button" class="chip" data-act="mc" data-name="${name}" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join('')}</div></div>`};
+const schips=(name,opts,val,ph='검색하거나 목록에 없으면 입력 후 Enter')=>{const all=[...new Set([val,...opts].filter(Boolean))];
+  return`<div class="mc"><input type="hidden" name="${name}" value="${esc(val||'')}"><input class="mcq" data-mcq="${name}" data-single="1" placeholder="${esc(ph)}" enterkeyhint="done" autocomplete="off"><div class="chips mcl" data-mcl="${name}">${all.map(o=>`<button type="button" class="chip" data-act="sc1" data-name="${name}" data-v="${esc(o)}" aria-pressed="${o===val}">${esc(o)}</button>`).join('')}</div></div>`};
 const mcGet=(f,name)=>{try{return JSON.parse(f.elements[name].value)||[]}catch(e){return[]}};
 const dl=(id,arr)=>`<datalist id="${id}">${[...new Set(arr.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
 
@@ -546,16 +559,17 @@ function beanForm(id,pre){const b=pre||bean(id)||{status:'개봉 전',type:'싱�
   <div class="photo"><span class="thumb" id="ph">${pic(b&&b.photo)}</span><input type="hidden" name="photo" value="${esc(b.photo||'')}"><div class="acts"><label class="pill gray" style="cursor:pointer">${b.photo?'사진 바꾸기':'사진 추가'}<input type="file" accept="image/*" hidden id="phin"></label><span class="note" id="phmsg" style="margin:0">봉투 사진을 찍거나 앨범에서 골라요.</span></div></div>
   <div class="lbl">필수 정보</div><div class="fg">${fld('원두명','name',b.name,'text','required placeholder="예: Colombia Servio Botina"')}
   <div class="f"><span>구분</span>${segF('type',[['싱글 오리진','싱글'],['블렌드','블렌드']],b.type)}</div>
-  ${fld('로스터리','roastery',b.roastery,'text','list="dlR"')}${fld('가공 방식','process',b.process,'text','list="dlP"')}</div>
+  ${fld('로스터리','roastery',b.roastery,'text','list="dlR"')}</div>
   <div class="lbl">국가 · 여러 개 고를 수 있어요</div><div class="fg">${mchips('country',[...S.menu.countries,...S.beans.flatMap(x=>asList(x.country))],asList(b.country),true,'목록에 없으면 입력 후 Enter')}</div>
   <div class="lbl">품종 · 여러 개 고를 수 있어요</div><div class="fg">${mchips('variety',[...S.menu.varieties,...S.beans.flatMap(x=>asList(x.variety))],asList(b.variety),true,'목록에 없으면 입력 후 Enter')}</div>
+  <div class="lbl">가공 방식</div><div class="fg">${schips('process',[...S.menu.process,...S.beans.map(x=>x.process)],b.process||'')}</div>
   <div class="lbl">상태</div><div class="fg"><div class="f">${segF('status',[['개봉 전','개봉 전'],['마시는 중','마시는 중'],['다 마심','다 마심']],b.status)}</div></div>
   <div class="lbl">상세 정보</div><div class="fg">${fld('지역','region',b.region)}${fld('농장','farm',b.farm)}${fld('생산자','producer',b.producer)}${fld('고도','altitude',b.altitude,'text','placeholder="예: 1800-2000m"')}
   <label class="f"><span>로스팅 포인트</span><select name="roastLevel">${[...new Set([...S.menu.roast,b.roastLevel].filter(Boolean))].map(o=>`<option ${b.roastLevel===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>
   ${fld('로스팅 날짜','roastDate',b.roastDate,'date')}${fld('수령 날짜','buyDate',b.buyDate||today(),'date')}${fld('구입 g','grams',b.grams,'number','inputmode="decimal"')}${fld('구입 가격','price',b.price,'number','inputmode="numeric" placeholder="원"')}${fld('구매 링크','link',b.link,'url','placeholder="https://"')}</div>
   <div class="lbl">로스터리 컵노트</div><div class="fg"><label class="f col"><span>쉼표로 구분해 적어요</span><input name="notes" value="${esc((b.notes||[]).join(', '))}" placeholder="Pomegranate, Lime zest"></label><label class="f col"><span>메모</span><textarea name="memo">${esc(b.memo||'')}</textarea></label></div>
   ${id?`<div class="btns" style="justify-content:center"><button type="button" class="pill red" data-act="delBean" data-id="${esc(id)}">원두 삭제</button></div>`:''}
-  ${dl('dlR',A('roastery'))}${dl('dlP',[...S.menu.process,...A('process')])}</form>`,'beanForm',id)}
+  ${dl('dlR',A('roastery'))}</form>`,'beanForm',id)}
 
 async function shrink(file,max,q=.86){try{const bm=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',q))}catch(e){return file}}
 async function onPhotos(files){const msg=$('#phmsg');if(!files.length)return;const f=$('#frm');
@@ -571,14 +585,14 @@ function recipeDetail(id){const r=recipe(id);if(!r)return;const st=(r.steps||[])
   <dl class="dl" style="margin-top:12px">${[['원두량',r.dose?r.dose+'g':''],['총 물량',r.water?r.water+'g'+(r.dose?` (1:${r1(r.water/r.dose)})`:''):''],['물 온도',r.temp?r.temp+'℃':''],['분쇄도',r.grind!=null&&r.grind!==''?`${grName(r.grinder||'C40')} ${r.grind}클릭`:''],['추출 시간',r.time],['필터',r.filter],['평균 점수',avg!=null?`${r1(avg)} (${L.length}번)`:'']].filter(x=>x[1]).map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
   <div class="lbl">푸어링 단계</div>${st.length?`<div class="steps">${st.map(s=>{cum+=Number(s.add)||0;return`<div><i class="num">${esc(mmss(s.t))}</i><span>${esc(s.name)}</span><em class="num">${s.add?'+'+esc(s.add)+'g → '+esc(cum)+'g':''}</em></div>`}).join('')}</div>`:'<div class="empty">단계가 없어요. 편집에서 추가하세요.</div>'}`,'recipe',id)}
 
-const stepRow=(s={})=>`<div class="steprow"><input aria-label="시작 시간" placeholder="0:00" value="${esc(s.t!=null?mmss(s.t):'')}" inputmode="numeric"><input aria-label="단계 이름" placeholder="뜸들이기" value="${esc(s.name||'')}"><input aria-label="붓는 양 g" placeholder="+g" value="${esc(s.add??'')}" inputmode="decimal"><button type="button" class="x" data-act="rmStep" aria-label="단계 삭제">−</button></div>`;
+const stepRow=(s={})=>`<div class="steprow"><input aria-label="시작 시간" class="tin" placeholder="0:00" value="${esc(s.t!=null?mmss(s.t):'')}" inputmode="numeric"><input aria-label="단계 이름" placeholder="뜸들이기" value="${esc(s.name||'')}"><input aria-label="붓는 양 g" placeholder="+g" value="${esc(s.add??'')}" inputmode="decimal"><button type="button" class="x" data-act="rmStep" aria-label="단계 삭제">−</button></div>`;
 function recipeForm(id){const r=recipe(id)||{grinder:'C40',drink:['HOT'],roast:[],steps:[]};
   openSheet(`<form id="frm" data-kind="recipe" data-id="${esc(id||'')}">${hd(id?'레시피 편집':'새 레시피')}
   <div class="fg" style="margin-top:4px">${fld('레시피명','name',r.name,'text','required placeholder="예: 정인성 4664 국룰"')}</div>
   <div class="lbl">음료 타입 · 둘 다 고를 수 있어요</div><div class="fg">${mchips('drink',['HOT','ICE'],asList(r.drink).map(normDrink),false)}</div>
   <div class="lbl">분쇄도 · 레시피에 적힌 그라인더 기준</div><div class="fg"><div class="f">${segF('grinder',[['C40','코만단테'],...grs().map(g=>[g.id,g.name])],r.grinder||'C40')}</div>${fld('클릭','grind',r.grind,'number','inputmode="decimal"')}</div>
-  <div class="lbl">기본값</div><div class="fg">${fld('원두량 g','dose',r.dose,'number','inputmode="decimal"')}${fld('총 물량 g','water',r.water,'number','inputmode="decimal"')}${fld('물 온도 ℃','temp',r.temp,'number','inputmode="decimal"')}${fld('추출 시간','time',r.time,'text','placeholder="3:10"')}</div>
-  <div class="lbl">푸어링 단계 · 시작 시간, 이름, 붓는 양</div><div class="fg" id="steps">${(r.steps||[]).slice().sort((a,b)=>a.t-b.t).map(stepRow).join('')||stepRow()}</div><div class="btns"><button type="button" class="pill gray" data-act="addStep">${PLUS}단계 추가</button></div>
+  <div class="lbl">기본값</div><div class="fg">${fld('원두량 g','dose',r.dose,'number','inputmode="decimal"')}${fld('총 물량 g','water',r.water,'number','inputmode="decimal"')}${fld('물 온도 ℃','temp',r.temp,'number','inputmode="decimal"')}${fld('추출 시간','time',r.time,'text','placeholder="3:10 또는 310" inputmode="numeric" class="tin"')}</div>
+  <div class="lbl">푸어링 단계 · 시작 시간, 이름, 붓는 양 (140처럼 숫자만 써도 1:40이 돼요)</div><div class="fg" id="steps">${(r.steps||[]).slice().sort((a,b)=>a.t-b.t).map(stepRow).join('')||stepRow()}</div><div class="btns"><button type="button" class="pill gray" data-act="addStep">${PLUS}단계 추가</button></div>
   <div class="lbl">그 밖의 정보</div><div class="fg">${fld('드리퍼','dripper',r.dripper)}${fld('필터','filter',r.filter)}${fld('권장 로스팅','roast',(r.roast||[]).join(', '),'text','placeholder="Light, Medium"')}${fld('영상','video',r.video,'url','placeholder="https://youtube.com/…"')}</div>
   ${id?`<div class="btns" style="justify-content:center"><button type="button" class="pill red" data-act="delRecipe" data-id="${esc(id)}">레시피 삭제</button></div>`:''}</form>`,'recipeForm',id)}
 
@@ -648,7 +662,7 @@ async function submitForm(f){const k=f.dataset.kind,id=f.dataset.id||uid(),v=n=>
   if(k==='bean'){const old=bean(id)||{};const o={...old,id,name:v('name'),photo:v('photo'),type:v('type'),roastery:v('roastery'),country:mcGet(f,'country'),region:v('region'),farm:v('farm'),producer:v('producer'),variety:mcGet(f,'variety'),altitude:v('altitude'),process:v('process'),roastLevel:v('roastLevel'),roastDate:v('roastDate'),buyDate:v('buyDate'),grams:numOr(v('grams')),price:numOr(v('price')),link:v('link'),notes:list(v('notes')),status:v('status')||'개봉 전',memo:v('memo'),updatedAt:Date.now()};
     if(!o.name){toast('원두명을 적어 주세요');return}if(await save('beans',o)){closeSheet();toast('원두를 저장했어요')}}
   if(k==='recipe'){const steps=[...f.querySelectorAll('.steprow')].map(r=>{const i=r.querySelectorAll('input');return{t:sec(i[0].value)??0,name:i[1].value.trim(),add:numOr(i[2].value,0)}}).filter(s=>s.name||s.add).sort((a,b)=>a.t-b.t);
-    const o={...(recipe(id)||{}),id,name:v('name'),grinder:v('grinder')||'C40',grind:numOr(v('grind')),dose:numOr(v('dose')),water:numOr(v('water')),temp:numOr(v('temp')),time:v('time'),steps,drink:mcGet(f,'drink'),dripper:v('dripper'),filter:v('filter'),roast:list(v('roast')),video:v('video'),updatedAt:Date.now()};
+    const o={...(recipe(id)||{}),id,name:v('name'),grinder:v('grinder')||'C40',grind:numOr(v('grind')),dose:numOr(v('dose')),water:numOr(v('water')),temp:numOr(v('temp')),time:sec(v('time'))!=null?mmss(sec(v('time'))):v('time'),steps,drink:mcGet(f,'drink'),dripper:v('dripper'),filter:v('filter'),roast:list(v('roast')),video:v('video'),updatedAt:Date.now()};
     if(!o.name){toast('레시피명을 적어 주세요');return}if(await save('recipes',o)){closeSheet();toast('레시피를 저장했어요')}}
   if(k==='brew'){let t=[];try{t=JSON.parse(f.tastes.value)}catch(e){}const old=S.brews.find(x=>x.id===id)||{};
     const o={...old,id,date:v('date')||today(),beanId:v('beanId'),recipeId:v('recipeId'),grinder:v('grinder'),dose:numOr(v('dose')),clicks:numOr(v('clicks')),temp:numOr(v('temp')),water:numOr(v('water')),score:numOr(v('score')),tastes:t,note:v('note'),memo:v('memo'),createdAt:old.createdAt||Date.now(),drink:v('drink')||'HOT'};{const c=cost(o),ra=roastAt(o);o.cost=c?Math.round(c):null;o.ratio=ratio(o)||'';o.roastDays=ra}
@@ -704,7 +718,7 @@ async function importJSON(text,fromClaude){let d;try{d=JSON.parse(text)}catch(e)
     const photos=d.photos&&typeof d.photos==='object'?d.photos:{};
     for(const [id,url] of Object.entries(photos)){if(okId(id)&&pdb&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(String(url))){const bl=dataURLBlob(url);if(bl){await pPut(id,bl);if(PH[id])URL.revokeObjectURL(PH[id]);PH[id]=URL.createObjectURL(bl);added.push(id)}}}
     for(const col of ['beans','recipes','brews'])for(const o of d[col]){if(!o||!okId(o.id))continue;const c=clone(o);if(col==='beans'&&c.photo&&!PH[c.photo])c.photo='';const a=S[col];const i=a.findIndex(x=>x.id===c.id);if(i>=0)a[i]=c;else a.push(c)}
-    if(d.menu&&typeof d.menu==='object'){const nm={...clone(MENU_DEF)};for(const k of Object.keys(MENU_DEF))if(Array.isArray(d.menu[k]))nm[k]=clone(d.menu[k]);S.menu=nm}
+    if(d.menu&&typeof d.menu==='object'){const nm={...clone(MENU_DEF)};for(const k of Object.keys(MENU_DEF))if(Array.isArray(d.menu[k]))nm[k]=clone(d.menu[k]);if(JSON.stringify(nm.process)==='["Washed","Natural","Honey","Anaerobic"]')nm.process=clone(MENU_DEF.process);S.menu=nm}
     const ds=d.settings&&typeof d.settings==='object'?d.settings:null;
     if(ds){if(ds.rA2!=null||ds.rC3!=null){const g=S.menu.grinders;const A=g.find(x=>x.id==='A2'),C=g.find(x=>x.id==='C3');if(A&&ds.rA2!=null){A.ratio=ds.rA2;if(ds.bumpA2!=null)A.bump=ds.bumpA2}if(C&&ds.rC3!=null){C.ratio=ds.rC3;if(ds.bumpC3!=null)C.bump=ds.bumpC3}}
       const st={...S.set};for(const k of Object.keys(DEF))if(ds[k]!=null&&k!=='lastBackup')st[k]=ds[k];S.set={...DEF,...st}}
@@ -745,6 +759,7 @@ document.addEventListener('click',async e=>{const tabB=e.target.closest('[data-t
     case'newRecipe':recipeForm(null);break;case'editRecipe':recipeForm(id);break;case'recipe':recipeDetail(id);break;
     case'newBrew':brewForm(null,el.dataset.bean?{beanId:el.dataset.bean}:undefined);break;
     case'dot':{const car=$('#car');const c=car&&car.querySelector('.bcard');if(c)car.scrollTo({left:Number(el.dataset.i)*(c.getBoundingClientRect().width+12),behavior:'smooth'});break}
+    case'sc1':{const f=el.closest('form');const name=el.dataset.name;const cur=f.elements[name].value;const nv=cur===v?'':v;f.elements[name].value=nv;el.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===nv));break}
     case'mc':{const f=el.closest('form');const name=el.dataset.name;let a=mcGet(f,name);a=a.includes(v)?a.filter(x=>x!==v):[...a,v];f.elements[name].value=JSON.stringify(a);el.setAttribute('aria-pressed',a.includes(v));break}
     case'rebuy':{const b=bean(id);if(b){const {id:_,...rest}=b;beanForm(null,{...rest,status:'개봉 전',roastDate:'',buyDate:today(),memo:''})}break}case'editBrew':brewForm(id);break;
     case'settings':settingsForm();break;
@@ -785,8 +800,8 @@ document.addEventListener('submit',e=>{e.preventDefault();submitForm(e.target)})
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.mcq){const q=t.value.trim().toLowerCase();document.querySelectorAll(`[data-mcl="${t.dataset.mcq}"] .chip`).forEach(c=>{c.hidden=!!q&&c.getAttribute('aria-pressed')!=='true'&&!c.dataset.v.toLowerCase().includes(q)});return}
   if(t.id==='q'){const q=t.value.trim().toLowerCase();S.q=t.value;document.querySelectorAll('.mgrp').forEach(g=>{let n=0;g.querySelectorAll('.row').forEach(r=>{const hit=!q||(r.dataset.s||'').includes(q);r.hidden=!hit;if(hit)n++});g.hidden=!n});const em=$('#qempty');if(em)em.hidden=!!document.querySelector('.mgrp:not([hidden])');return}
   const f=t.form;if(f&&f.dataset.kind==='brew')brewLive()});
-document.addEventListener('change',e=>{const t=e.target;if(sheetKind==='settings'&&t.form&&t.form.dataset.kind==='settings'&&!t.type.match(/file/)&&t.id!=='pastein'&&!t.id.startsWith('add-')){settingsLive(t);return}if(t.id==='phin')onPhotos([...t.files]);if(t.id==='csvin')importCSV([...t.files]);if(t.id==='jsonin'&&t.files[0])t.files[0].text().then(x=>importJSON(x,false));const f=t.form;if(f&&f.dataset.kind==='brew'){if(t.name==='recipeId'){const r=recipe(t.value);if(r){if(r.dose)f.dose.value=r.dose;if(r.water)f.water.value=r.water;if(r.temp)f.temp.value=r.temp;const dk=asList(r.drink).map(normDrink);if(dk.length===1){const b=f.querySelector(`[data-name="drink"][data-v="${dk[0]}"]`);if(b)b.click()}}}if(t.name==='beanId')tChips();brewLive()}});
-document.addEventListener('keydown',e=>{if(e.target.dataset&&e.target.dataset.mcq&&e.key==='Enter'){e.preventDefault();const t=e.target,name=t.dataset.mcq,val=t.value.trim();if(!val)return;const f=t.form;let a=mcGet(f,name);const box=document.querySelector(`[data-mcl="${name}"]`);let chip=[...box.querySelectorAll('.chip')].find(c=>c.dataset.v.toLowerCase()===val.toLowerCase());if(!chip){box.insertAdjacentHTML('afterbegin',`<button type="button" class="chip" data-act="mc" data-name="${esc(name)}" data-v="${esc(val)}" aria-pressed="false">${esc(val)}</button>`);chip=box.firstElementChild}const v=chip.dataset.v;if(!a.includes(v))a.push(v);f.elements[name].value=JSON.stringify(a);chip.setAttribute('aria-pressed','true');t.value='';box.querySelectorAll('.chip').forEach(c=>c.hidden=false);return}if(e.target.id&&e.target.id.startsWith('add-')&&e.key==='Enter'){e.preventDefault();addListItem(e.target.id.slice(4));return}if(e.target.form&&e.target.form.dataset.kind==='settings'&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.id==='tadd'&&e.key==='Enter'){e.preventDefault();const val=e.target.value.trim();if(!val)return;const f=$('#frm');let s=[];try{s=JSON.parse(f.tastes.value)}catch(_){}if(!s.includes(val))s.push(val);f.tastes.value=JSON.stringify(s);e.target.value='';tChips()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('tin')&&t.value.trim()){const n=sec(t.value);if(n!=null)t.value=mmss(n);else toast('시간은 1:40 또는 140처럼 적어 주세요')}if(sheetKind==='settings'&&t.form&&t.form.dataset.kind==='settings'&&!t.type.match(/file/)&&t.id!=='pastein'&&!t.id.startsWith('add-')){settingsLive(t);return}if(t.id==='phin')onPhotos([...t.files]);if(t.id==='csvin')importCSV([...t.files]);if(t.id==='jsonin'&&t.files[0])t.files[0].text().then(x=>importJSON(x,false));const f=t.form;if(f&&f.dataset.kind==='brew'){if(t.name==='recipeId'){const r=recipe(t.value);if(r){if(r.dose)f.dose.value=r.dose;if(r.water)f.water.value=r.water;if(r.temp)f.temp.value=r.temp;const dk=asList(r.drink).map(normDrink);if(dk.length===1){const b=f.querySelector(`[data-name="drink"][data-v="${dk[0]}"]`);if(b)b.click()}}}if(t.name==='beanId')tChips();brewLive()}});
+document.addEventListener('keydown',e=>{if(e.target.dataset&&e.target.dataset.single&&e.key==='Enter'){e.preventDefault();const t=e.target,name=t.dataset.mcq,val=t.value.trim();if(!val)return;const f=t.form;const box=document.querySelector(`[data-mcl="${name}"]`);let chip=[...box.querySelectorAll('.chip')].find(c=>c.dataset.v.toLowerCase()===val.toLowerCase());if(!chip){box.insertAdjacentHTML('afterbegin',`<button type="button" class="chip" data-act="sc1" data-name="${esc(name)}" data-v="${esc(val)}" aria-pressed="false">${esc(val)}</button>`);chip=box.firstElementChild}f.elements[name].value=chip.dataset.v;box.querySelectorAll('.chip').forEach(c=>{c.setAttribute('aria-pressed',c===chip);c.hidden=false});t.value='';return}if(e.target.dataset&&e.target.dataset.mcq&&e.key==='Enter'){e.preventDefault();const t=e.target,name=t.dataset.mcq,val=t.value.trim();if(!val)return;const f=t.form;let a=mcGet(f,name);const box=document.querySelector(`[data-mcl="${name}"]`);let chip=[...box.querySelectorAll('.chip')].find(c=>c.dataset.v.toLowerCase()===val.toLowerCase());if(!chip){box.insertAdjacentHTML('afterbegin',`<button type="button" class="chip" data-act="mc" data-name="${esc(name)}" data-v="${esc(val)}" aria-pressed="false">${esc(val)}</button>`);chip=box.firstElementChild}const v=chip.dataset.v;if(!a.includes(v))a.push(v);f.elements[name].value=JSON.stringify(a);chip.setAttribute('aria-pressed','true');t.value='';box.querySelectorAll('.chip').forEach(c=>c.hidden=false);return}if(e.target.id&&e.target.id.startsWith('add-')&&e.key==='Enter'){e.preventDefault();addListItem(e.target.id.slice(4));return}if(e.target.form&&e.target.form.dataset.kind==='settings'&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.id==='tadd'&&e.key==='Enter'){e.preventDefault();const val=e.target.value.trim();if(!val)return;const f=$('#frm');let s=[];try{s=JSON.parse(f.tastes.value)}catch(_){}if(!s.includes(val))s.push(val);f.tastes.value=JSON.stringify(s);e.target.value='';tChips()}});
 addEventListener('hashchange',()=>setTab(location.hash.slice(1),false));
 
 /* ---------- start ---------- */
