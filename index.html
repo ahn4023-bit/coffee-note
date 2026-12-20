@@ -80,12 +80,35 @@ main{max-width:760px;margin:0 auto;padding:8px 20px calc(110px + env(safe-area-i
 .pill.red{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
 .pill svg{width:18px;height:18px}
 @media(min-width:640px){.hero{grid-template-columns:1fr 1fr;align-items:center}}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scroll-padding-inline:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.car::-webkit-scrollbar{display:none}
+.bcard{flex:0 0 calc(100% - 28px);max-width:560px;scroll-snap-align:start;background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.car .bcard:only-child{flex-basis:100%}
+.bpic{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/3;background:var(--fill);overflow:hidden;color:var(--sub)}
+.bpic img{width:100%;height:100%;object-fit:cover}
+.bpic svg{width:38%}
+.ribbon{position:absolute;left:14px;top:14px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bin{padding:16px 18px 18px}
+.bin h2{font-size:26px;line-height:1.15;font-weight:700}
+.bmeta{font-size:15px;color:var(--sub);margin-top:4px}
+.bbadges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bin .facts{margin-top:14px}
+.bin .fact{background:var(--bg)}
+.cdots{display:flex;justify-content:center;gap:2px;margin-top:6px}
+.cdots button{width:26px;height:26px;display:grid;place-items:center}
+.cdots i{display:block;width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s}
+.cdots button[aria-current=true] i{width:18px;background:var(--ink)}
+.search{display:block;width:100%;border:0;background:var(--fill);border-radius:12px;padding:11px 14px;font-size:16px;margin:0 0 4px}
+.nudge{display:block;width:100%;text-align:left;background:var(--card);border-radius:16px;padding:12px 16px;margin:6px 0 4px}
+.nudge b{display:block;font-size:15px}
+.nudge span{font-size:14px;color:var(--blue)}
 .sec{margin:30px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .sec h3{font-size:22px;font-weight:700}
 .sec button{color:var(--blue);font-size:17px;min-height:44px}
 .group{background:var(--card);border-radius:16px;overflow:hidden}
 .row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;text-align:left;border-bottom:.5px solid var(--line);min-height:56px}
 .row:last-child{border-bottom:0}
+.row[hidden],.mgrp[hidden]{display:none}
 .row .main{flex:1}
 .row .t{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .s{font-size:14px;color:var(--sub);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -170,6 +193,7 @@ main{max-width:760px;margin:0 auto;padding:8px 20px calc(110px + env(safe-area-i
 .f select{appearance:none;-webkit-appearance:none;color:var(--blue)}
 .f .seg{margin:6px 0;flex:1}
 .f small{color:var(--sub);flex:none}
+.f .auto{margin-left:auto;font-weight:600;text-align:right;font-size:16px}
 .photo{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px}
 .photo .thumb{width:84px;height:84px;border-radius:14px}
 .photo .acts{display:flex;flex-direction:column;gap:8px;flex:1}
@@ -177,6 +201,10 @@ main{max-width:760px;margin:0 auto;padding:8px 20px calc(110px + env(safe-area-i
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
 .chip{min-height:36px;padding:0 14px;border-radius:999px;background:var(--fill);font-size:15px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--blue);color:#fff}
+.mc{padding:4px 0}
+.mcq{display:block;width:calc(100% - 32px);margin:10px 16px 0;border:0;background:var(--fill);border-radius:10px;padding:10px 12px;font-size:16px}
+.mcl{max-height:212px;overflow-y:auto}
+.chip[hidden]{display:none}
 .reco{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;background:var(--card);border-radius:14px}
 .reco b{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
 .reco span{font-size:14px;color:var(--sub)}
@@ -195,6 +223,13 @@ main{max-width:760px;margin:0 auto;padding:8px 20px calc(110px + env(safe-area-i
 .mini.x{color:var(--red);font-size:22px}
 .mini.add{width:auto;padding:0 14px;color:var(--blue);font-weight:600;font-size:15px}
 .erow.ghd{min-height:34px;padding:8px 12px 0;border-bottom:0;font-size:12px;color:var(--sub)}
+.ld{margin-top:18px}
+.ld summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;background:var(--card);border-radius:14px;font-size:16px;font-weight:500}
+.ld summary::-webkit-details-marker{display:none}
+.ld summary span{color:var(--sub);font-weight:400}
+.ld summary::after{content:'›';color:var(--sub);font-size:22px;margin-left:8px;transform:rotate(90deg)}
+.ld[open] summary{border-radius:14px 14px 0 0;border-bottom:.5px solid var(--line)}
+.ld[open] .fg{border-radius:0 0 14px 14px}
 .tog{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--sub);flex:none}
 .tog input{width:22px;height:22px;accent-color:var(--blue)}
 .steprow{display:grid;grid-template-columns:76px minmax(0,1fr) 76px 36px;gap:8px;align-items:center;padding:8px 12px;border-bottom:.5px solid var(--line)}
@@ -246,6 +281,8 @@ main{max-width:760px;margin:0 auto;padding:8px 20px calc(110px + env(safe-area-i
 .tlist em{font-style:normal}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:rgba(29,29,31,.94);color:#fff;padding:11px 18px;border-radius:999px;font-size:15px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px}
+.toast #undo{color:#2997ff;font-weight:600;font-size:15px;min-height:32px}
 .ask{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px}
 .ask[hidden]{display:none}
 .ask div{background:var(--card);border-radius:16px;max-width:300px;width:100%;text-align:center;overflow:hidden}
@@ -281,20 +318,24 @@ const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5
 const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 
 let toastT;
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('act');t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)};
+const toastUndo=(m,fn)=>{const t=$('#toast');t.innerHTML=esc(m)+' <button type="button" id="undo">실행 취소</button>';t.classList.add('on','act');clearTimeout(toastT);$('#undo').onclick=()=>{t.classList.remove('on','act');fn()};toastT=setTimeout(()=>t.classList.remove('on','act'),5000)};
 const ask=(q,yes='삭제')=>new Promise(res=>{$('#askq').textContent=q;$('#askyes').textContent=yes;$('#ask').hidden=false;const done=v=>{$('#ask').hidden=true;$('#askno').onclick=$('#askyes').onclick=null;res(v)};$('#askno').onclick=()=>done(false);$('#askyes').onclick=()=>done(true)});
 
 /* ---------- state ---------- */
 const DEF={heavy:25,grinder:'C3',rest:7,peak:30,voice:true,lastBackup:''};
 const MENU_DEF={
-  tabs:[{id:'home',name:'오늘',show:true},{id:'beans',name:'원두',show:true},{id:'recipes',name:'레시피',show:true},{id:'brews',name:'기록',show:true},{id:'stats',name:'통계',show:true}],
+  tabs:[{id:'home',name:'HOME',show:true},{id:'beans',name:'원두',show:true},{id:'recipes',name:'레시피',show:true},{id:'brews',name:'기록',show:true},{id:'stats',name:'통계',show:true}],
   grinders:[{id:'A2',name:'페모북 A2',ratio:1.65,bump:8},{id:'C3',name:'타임모어 C3',ratio:0.58,bump:3}],
   process:['Washed','Natural','Honey','Anaerobic'],
   roast:['Light','Medium-Light','Medium','Medium-Dark','Dark'],
-  countries:['Ethiopia','Colombia','Kenya','Panama','Guatemala','Costa Rica','Brazil','Indonesia'],
+  countries:['Ethiopia','Kenya','Colombia','Panama','Guatemala','Costa Rica','Honduras','El Salvador','Nicaragua','Brazil','Peru','Bolivia','Ecuador','Mexico','Rwanda','Burundi','Tanzania','Uganda','Yemen','Indonesia','Papua New Guinea','China','Taiwan','India','Myanmar','Thailand','Vietnam','Jamaica','Hawaii'],
+  varieties:['Gesha','Bourbon','Red Bourbon','Yellow Bourbon','Pink Bourbon','Typica','Caturra','Catuai','Castillo','Colombia','Pacas','Pacamara','Maragogipe','Mundo Novo','Villa Sarchi','SL28','SL34','Ruiru 11','Batian','Heirloom','74110','74158','Sidra','Wush Wush','Java','Laurina','Mokka','Catimor','Sarchimor','Tabi','Chiroso','Parainema','Marsellesa','Obata'],
   tastes:[]
 };
-const LISTS=[['process','가공 방식'],['roast','로스팅 포인트'],['countries','국가'],['tastes','자주 쓰는 맛 표현']];
+const LISTS=[['process','가공 방식'],['roast','로스팅 포인트'],['countries','국가'],['varieties','품종'],['tastes','자주 쓰는 맛 표현']];
+const asList=v=>Array.isArray(v)?v.filter(Boolean):(v?String(v).split(/[,，]/).map(x=>x.trim()).filter(Boolean):[]);
+const normDrink=d=>/ice/i.test(d)?'ICE':/hot/i.test(d)?'HOT':d;
 const clone=o=>JSON.parse(JSON.stringify(o));
 const S={beans:[],recipes:[],brews:[],set:{...DEF},menu:clone(MENU_DEF),ok:{beans:0,recipes:0,brews:0},tab:'home',calM:null,calD:null,beanF:'마시는 중',brewV:'list'};
 
@@ -340,14 +381,29 @@ async function del(col,id){const keep=S[col];S[col]=keep.filter(x=>x.id!==id);if
 function saveSettings(o){S.set={...DEF,...o};persist()}
 function saveMenu(){persist();render()}
 const blobURL=b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>res(null);fr.readAsDataURL(b)});
-async function putPhoto(blob){const d=await blobURL(blob);if(!d)throw new Error('read');const id='p'+uid();try{localStorage.setItem(LSP+id,d)}catch(e){throw new Error('quota')}PH[id]=d;return id}
-function delPhoto(id){if(!id)return;try{localStorage.removeItem(LSP+id)}catch(e){}delete PH[id]}
+function dataURLBlob(d){const m=String(d).match(/^data:([^;]+);base64,(.*)$/);if(!m)return null;const bin=atob(m[2]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m[1]})}
+/* photos live in IndexedDB: much larger space than localStorage */
+let pdb=null,pdbReady=null;
+const openP=()=>new Promise((res,rej)=>{const q=indexedDB.open('coffee-note-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const pReq=(mode,fn)=>new Promise((res,rej)=>{const t=pdb.transaction('photos',mode);const r=fn(t.objectStore('photos'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)});
+const pPut=(id,b)=>pReq('readwrite',st=>st.put(b,id));
+const pDel=id=>pReq('readwrite',st=>st.delete(id));
+const pGet=id=>pReq('readonly',st=>st.get(id));
+const pAll=()=>new Promise(res=>{const out={};const c=pdb.transaction('photos').objectStore('photos').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out[cur.key]=cur.value;cur.continue()}else res(out)};c.onerror=()=>res(out)});
+async function putPhoto(blob){if(pdbReady)await pdbReady;if(!pdb)throw new Error('nodb');const id='p'+uid();await pPut(id,blob);PH[id]=URL.createObjectURL(blob);return id}
+async function delPhoto(id){if(!id)return;try{pdb&&await pDel(id)}catch(e){}if(PH[id]){URL.revokeObjectURL(PH[id]);delete PH[id]}}
 function usage(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LS))n+=(localStorage.getItem(k)||'').length*2}}catch(e){}return n}
-function boot(){
-  try{const raw=localStorage.getItem(LS);if(raw){const d=JSON.parse(raw);S.beans=d.beans||[];S.recipes=d.recipes||[];S.brews=d.brews||[];S.set={...DEF,...(d.settings||{})};if(d.menu)S.menu={...clone(MENU_DEF),...d.menu}}
-    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LSP))PH[k.slice(LSP.length)]=localStorage.getItem(k)}
+async function boot(){
+  try{const raw=localStorage.getItem(LS);if(raw){const d=JSON.parse(raw);S.beans=d.beans||[];S.recipes=d.recipes||[];S.brews=d.brews||[];S.set={...DEF,...(d.settings||{})};if(d.menu){S.menu={...clone(MENU_DEF),...d.menu};const h=S.menu.tabs.find(t=>t.id==='home');if(h&&h.name==='오늘')h.name='HOME'}}
   }catch(e){toast('저장된 기록을 읽지 못했어요')}
   S.ok.beans=S.ok.recipes=S.ok.brews=1;render();
+  pdbReady=(async()=>{let d;try{d=await openP()}catch(e){return null}pdb=d;try{
+    const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LSP))old.push(k)}
+    for(const k of old){const b=dataURLBlob(localStorage.getItem(k));if(b)await pPut(k.slice(LSP.length),b);localStorage.removeItem(k)}
+    const all=await pAll();const used=new Set(S.beans.map(b=>b.photo).filter(Boolean));
+    for(const [id,b] of Object.entries(all)){if(used.has(id))PH[id]=URL.createObjectURL(b);else await pDel(id)}
+  }catch(e){}return d})();
+  await pdbReady;render();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 }
 
@@ -365,34 +421,47 @@ function render(){
   if(!S.ok.beans){v.innerHTML='<div class="banner">불러오는 중…</div>';return}
   const fns={home:vHome,beans:vBeans,recipes:vRecipes,brews:vBrews,stats:vStats};
   v.innerHTML=fns[S.tab]();
+  if(S.tab==='home')homeAfter();
+  if(S.tab==='brews'&&S.q){const q=$('#q');if(q)q.dispatchEvent(new Event('input',{bubbles:true}))}
 }
 const sorted=a=>[...a].sort((x,y)=>(y.date||'').localeCompare(x.date||'')||(y.createdAt||0)-(x.createdAt||0));
 function curBean(){const open=S.beans.filter(b=>b.status==='마시는 중');const last=sorted(S.brews).find(x=>open.some(b=>b.id===x.beanId));return last?bean(last.beanId):open[0]||null}
 function lastRecipe(){const l=sorted(S.brews).find(x=>recipe(x.recipeId));return l?recipe(l.recipeId):S.recipes[0]||null}
 
 function brewRow(x){const b=bean(x.beanId),r=recipe(x.recipeId),c=usedClicks(x);
-  return`<button class="row" data-act="editBrew" data-id="${esc(x.id)}"><span class="thumb">${pic(b&&b.photo)}</span><span class="main"><span class="t">${esc(x.note||b?.name||'기록')}</span><span class="s">${esc(md(x.date))} · ${esc(b?.name||'원두 없음')}${r?' · '+esc(r.name):''}${c!=null?' · '+esc(grName(x.grinder))+' '+esc(c)+'클릭':''}</span></span><span class="score num">${x.score!=null&&x.score!==''?esc(x.score):''}</span></button>`}
+  return`<button class="row" data-act="editBrew" data-id="${esc(x.id)}" data-s="${esc([b?.name,r?.name,x.note,x.memo,(x.tastes||[]).join(' '),x.drink,b?.roastery].filter(Boolean).join(' ').toLowerCase())}"><span class="thumb">${pic(b&&b.photo)}</span><span class="main"><span class="t">${esc(x.note||b?.name||'기록')}</span><span class="s">${esc(md(x.date))} · ${esc(b?.name||'원두 없음')}${r?' · '+esc(r.name):''}${c!=null?' · '+esc(grName(x.grinder))+' '+esc(c)+'클릭':''}${x.drink?' · '+esc(x.drink):''}</span></span><span class="score num">${x.score!=null&&x.score!==''?esc(x.score):''}</span></button>`}
 
+function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function homeBeans(){const open=S.beans.filter(b=>b.status==='마시는 중').sort((a,b)=>a.id<b.id?-1:1);const rnd=seeded('cn'+today());for(let i=open.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[open[i],open[j]]=[open[j],open[i]]}return open}
+function recipeFor(b){const l=sorted(S.brews).find(x=>x.beanId===b?.id&&recipe(x.recipeId));return l?recipe(l.recipeId):lastRecipe()}
+function homeCard(b,i){const s=stat(b);
+  return`<article class="bcard" data-i="${i}"><button class="bpic" data-act="bean" data-id="${esc(b.id)}" aria-label="${esc(b.name)} 자세히 보기">${pic(b.photo)}${i===0?'<span class="ribbon">오늘의 추천</span>':''}</button><div class="bin"><h2>${esc(b.name)}</h2><div class="bmeta">${esc([b.roastery,asList(b.country).join(', '),b.process].filter(Boolean).join(' · '))}</div><div class="bbadges">${peakBadge(s.peak)}${asList(b.notes).slice(0,3).map(n=>`<span class="badge">${esc(n)}</span>`).join('')}</div>
+  <div class="facts"><div class="fact"><b class="num">${s.rd!=null?esc(s.rd)+'일':'–'}</b><span>로스팅 후</span></div><div class="fact"><b class="num">${s.rem!=null?esc(Math.round(s.rem))+'g':'–'}</b><span>남은 양</span></div><div class="fact"><b class="num">${s.cups!=null?esc(s.cups)+'잔':'–'}</b><span>남은 잔 수</span></div></div>${s.pct!=null?`<span class="meter"><i style="width:${Math.round(s.pct*100)}%"></i></span>`:''}</div></article>`}
+function homeCta(b){const r=recipeFor(b);if(!b)return'';const g=defG();
+  return`<div class="cta">${r?`<button class="pill" data-act="timer" data-id="${esc(r.id)}" data-bean="${esc(b.id)}">${PLAY}추출 시작</button>`:''}<button class="pill ${r?'ghost':''}" data-act="newBrew" data-bean="${esc(b.id)}">기록하기</button></div>${r?`<div class="note">${esc(r.name)} · ${esc(grName(g))} ${esc(recoClicks(r,g,r.dose)??'–')}클릭 추천</div>`:'<div class="note">레시피를 등록하면 타이머로 따라 내릴 수 있어요.</div>'}`}
 function vHome(){
-  const b=curBean(),r=lastRecipe();
-  let h='';
-  if(b){const s=stat(b);
-    h+=`<section class="hero"><button class="pic" data-act="bean" data-id="${esc(b.id)}" aria-label="원두 보기">${pic(b&&b.photo)}</button><div><div class="kicker">지금 마시는 원두</div><h2>${esc(b.name)}</h2><div class="kicker" style="font-weight:500;margin-top:4px">${esc([b.roastery,b.country,b.process].filter(Boolean).join(' · '))} ${peakBadge(s.peak)}</div>
-    <div class="facts"><div class="fact"><b class="num">${s.rd!=null?esc(s.rd)+'일':'–'}</b><span>로스팅 후</span></div><div class="fact"><b class="num">${s.rem!=null?esc(Math.round(s.rem))+'g':'–'}</b><span>남은 양</span></div><div class="fact"><b class="num">${s.cups!=null?esc(s.cups)+'잔':'–'}</b><span>남은 잔 수</span></div></div>
-    <div class="cta">${r?`<button class="pill" data-act="timer" data-id="${esc(r.id)}">${PLAY}추출 시작</button>`:''}<button class="pill ${r?'ghost':''}" data-act="newBrew">기록하기</button></div>${r?`<div class="note">${esc(r.name)} · ${esc(grName(defG()))} ${esc(recoClicks(r,defG(),r.dose)??'–')}클릭</div>`:''}</div></section>`;
+  const list=homeBeans();let h='';
+  const lb=S.set.lastBackup;if((S.brews.length>=5)&&(!lb||days(today(),lb)>=14))h+=`<button class="nudge" data-act="settings"><b>${lb?esc(days(today(),lb))+'일째 백업 전이에요':'아직 백업하지 않았어요'}</b><span>기록은 이 휴대폰에만 있어요. 눌러서 백업하기</span></button>`;
+  if(list.length){const idx=Math.min(S.homeIdx||0,list.length-1);
+    h+=`<div class="sec" style="margin-top:6px"><h3>오늘의 원두</h3><span class="s num" id="carn" style="color:var(--sub)">${list.length>1?`${idx+1} / ${list.length}`:''}</span></div>
+    <div class="car" id="car" role="region" aria-label="마시는 중인 원두">${list.map(homeCard).join('')}</div>
+    ${list.length>1?`<div class="cdots" id="dots">${list.map((b,i)=>`<button data-act="dot" data-i="${i}" aria-label="${i+1}번째 원두" aria-current="${i===idx}"><i></i></button>`).join('')}</div>`:''}
+    <div id="hcta">${homeCta(list[idx])}</div>`;
+  }else if(S.beans.length){
+    h+=`<div class="empty" style="margin-top:10px"><b>마시는 중인 원두가 없어요</b>원두 탭에서 봉투를 뜯은 원두를 '마시는 중'으로 바꿔 주세요.<br><button class="pill" data-tab="beans">원두 보러 가기</button></div>`;
   }else{
-    h+=`<div class="empty" style="margin-top:10px"><b>첫 원두를 등록해 보세요</b>봉투 사진을 찍으면 내용이 자동으로 채워져요.<br><button class="pill" data-act="newBean">${PLUS}원두 등록</button>${S.beans.length?'':'<br><button class="pill ghost" style="margin-top:10px" data-act="settings">노션에서 가져오기</button>'}</div>`;
+    h+=`<div class="empty" style="margin-top:10px"><b>첫 원두를 등록해 보세요</b>원두를 등록하면 매일 마실 원두를 골라 드려요.<br><button class="pill" data-act="newBean">${PLUS}원두 등록</button></div>`;
   }
-  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-  if(!standalone&&/iP(hone|ad|od)/.test(navigator.userAgent))h=`<div class="banner"><b style="color:var(--ink)">홈 화면에 추가해 주세요</b><br>아래 공유 버튼 → '홈 화면에 추가'를 누르고, 앞으로는 홈 화면 아이콘으로 여세요. 사파리에서 바로 쓰면 오래 안 열었을 때 기록이 지워질 수 있어요.</div>`+h;
-  const lb=S.set.lastBackup;if((S.brews.length||S.beans.length)&&(!lb||days(today(),lb)>=14))h=`<div class="banner"><b style="color:var(--ink)">${lb?esc(days(today(),lb))+'일 동안 백업하지 않았어요':'아직 백업한 적이 없어요'}</b><br>기록은 이 휴대폰에만 있어요. 백업 파일을 iCloud Drive에 저장해 두세요.<br><button class="pill" style="margin-top:10px;min-height:40px;font-size:15px" data-act="settings">백업하러 가기</button></div>`+h;
   const rec=sorted(S.brews).slice(0,5);
   h+=`<div class="sec"><h3>최근 기록</h3>${S.brews.length?'<button data-tab="brews">모두 보기</button>':''}</div>`;
   h+=rec.length?`<div class="group">${rec.map(brewRow).join('')}</div>`:'<div class="empty">아직 기록이 없어요. 커피를 내리고 기록해 보세요.</div>';
-  const others=S.beans.filter(x=>x.status==='마시는 중'&&x!==b);
-  if(others.length)h+=`<div class="sec"><h3>함께 마시는 중</h3></div><div class="group">${others.map(x=>{const s=stat(x);return`<button class="row" data-act="bean" data-id="${esc(x.id)}"><span class="thumb">${pic(x&&x.photo)}</span><span class="main"><span class="t">${esc(x.name)}</span><span class="s">${esc(x.roastery||'')}${s.rem!=null?' · '+esc(Math.round(s.rem))+'g 남음':''}</span></span>${peakBadge(s.peak)}</button>`}).join('')}</div>`;
   return h;
 }
+function homeAfter(){const car=$('#car');if(!car)return;const list=homeBeans();
+  const step=()=>{const c=car.querySelector('.bcard');return c?c.getBoundingClientRect().width+12:1};
+  const idx=Math.min(S.homeIdx||0,list.length-1);requestAnimationFrame(()=>{car.scrollLeft=idx*step()});
+  let t=null;car.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.max(0,Math.min(list.length-1,Math.round(car.scrollLeft/step())));if(i!==S.homeIdx){S.homeIdx=i;$('#hcta').innerHTML=homeCta(list[i]);const n=$('#carn');if(n)n.textContent=`${i+1} / ${list.length}`;document.querySelectorAll('#dots button').forEach((d,j)=>d.setAttribute('aria-current',j===i))}},80)},{passive:true});
+  car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();car.scrollBy({left:(e.key==='ArrowRight'?1:-1)*step(),behavior:'smooth'})}});car.tabIndex=0}
 
 function vBeans(){
   const F=['마시는 중','개봉 전','다 마심','전체'];
@@ -421,7 +490,8 @@ function vBrews(){
     h+=`<div class="sec"><h3>${S.calD?esc(md(S.calD)):(m.m+1)+'월 기록'}</h3><span class="s" style="color:var(--sub)">${sel.length}잔</span></div>`+(sel.length?`<div class="group">${sel.map(brewRow).join('')}</div>`:'<div class="empty">이 날은 기록이 없어요.</div>');
   }else{
     if(!all.length)h+='<div class="empty"><b>기록이 없어요</b>커피를 내린 뒤 + 버튼을 눌러 기록하세요.</div>';
-    let cur='';all.forEach(x=>{const k=(x.date||'').slice(0,7);if(k!==cur){if(cur)h+='</div>';cur=k;const [y,mm]=k.split('-');h+=`<div class="sec"><h3>${k?esc(y)+'년 '+Number(mm)+'월':'날짜 없음'}</h3></div><div class="group">`}h+=brewRow(x)});if(cur)h+='</div>';
+    else h+=`<input class="search" id="q" type="search" placeholder="원두, 레시피, 맛, 한줄평 검색" aria-label="기록 검색" value="${esc(S.q||'')}"><div class="empty" id="qempty" hidden style="margin-top:12px">찾는 기록이 없어요.</div>`;
+    let cur='';all.forEach(x=>{const k=(x.date||'').slice(0,7);if(k!==cur){if(cur)h+='</div></div>';cur=k;const [y,mm]=k.split('-');h+=`<div class="mgrp"><div class="sec"><h3>${k?esc(y)+'년 '+Number(mm)+'월':'날짜 없음'}</h3></div><div class="group">`}h+=brewRow(x)});if(cur)h+='</div></div>';
   }
   return h+`<button class="addfab" data-act="newBrew" aria-label="기록 추가">${PLUS}</button>`;
 }
@@ -451,17 +521,21 @@ function closeSheet(){$('#sheet').hidden=true;$('#panel').innerHTML='';sheetKind
 const hd=(title,right='저장')=>`<div class="phd"><button type="button" data-act="close">취소</button><b>${esc(title)}</b>${right?`<button type="submit" class="done">${esc(right)}</button>`:'<span style="min-width:60px"></span>'}</div>`;
 const fld=(label,name,val,type='text',extra='')=>`<label class="f"><span>${label}</span><input name="${name}" type="${type}" value="${esc(val??'')}" ${extra}></label>`;
 const segF=(name,opts,val)=>`<div class="seg" role="radiogroup">${opts.map(o=>`<button type="button" data-act="segPick" data-name="${name}" data-v="${esc(o[0])}" aria-pressed="${String(val)===String(o[0])}">${esc(o[1])}</button>`).join('')}</div><input type="hidden" name="${name}" value="${esc(val??'')}">`;
+const mchips=(name,opts,sel,add=true,ph='직접 입력 후 Enter')=>{sel=sel||[];const all=[...new Set([...sel,...opts].filter(Boolean))];
+  return`<div class="mc"><input type="hidden" name="${name}" value="${esc(JSON.stringify(sel))}">${add?`<input class="mcq" data-mcq="${name}" placeholder="${esc(all.length>10?'검색하거나 '+ph:ph)}" enterkeyhint="done" autocomplete="off">`:''}<div class="chips mcl" data-mcl="${name}">${all.map(o=>`<button type="button" class="chip" data-act="mc" data-name="${name}" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join('')}</div></div>`};
+const mcGet=(f,name)=>{try{return JSON.parse(f.elements[name].value)||[]}catch(e){return[]}};
 const dl=(id,arr)=>`<datalist id="${id}">${[...new Set(arr.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
 
 /* bean detail */
 function beanDetail(id){const b=bean(id);if(!b)return;const s=stat(b);const L=sorted(brewsOf(id));
-  const rows=[['로스터리',b.roastery],['국가',b.country],['지역',b.region],['농장',b.farm],['생산자',b.producer],['품종',(b.variety||[]).join(', ')],['고도',b.altitude],['가공 방식',b.process],['로스팅 포인트',b.roastLevel],['로스팅 날짜',b.roastDate?b.roastDate+(s.rd!=null?` (${s.rd}일째)`:''):''],['구매 날짜',b.buyDate],['가격',b.price?won(b.price)+(b.grams?` / ${b.grams}g`:''):''],['100g당',s.per100?won(s.per100):''],['남은 양',s.rem!=null?`${Math.round(s.rem)}g · 약 ${s.cups}잔`:''],['평균 · 최고',s.avg!=null?`${r1(s.avg)} · ${s.best}`:''],['메모',b.memo]].filter(r=>r[1]);
+  const rows=[['로스터리',b.roastery],['국가',asList(b.country).join(', ')],['지역',b.region],['농장',b.farm],['생산자',b.producer],['품종',asList(b.variety).join(', ')],['고도',b.altitude],['가공 방식',b.process],['로스팅 포인트',b.roastLevel],['로스팅 날짜',b.roastDate?b.roastDate+(s.rd!=null?` (${s.rd}일째)`:''):''],['수령 날짜',b.buyDate],['가격',b.price?won(b.price)+(b.grams?` / ${b.grams}g`:''):''],['100g당',s.per100?won(s.per100):''],['남은 양',s.rem!=null?`${Math.round(s.rem)}g · 약 ${s.cups}잔`:''],['평균 · 최고',s.avg!=null?`${r1(s.avg)} · ${s.best}`:''],['메모',b.memo]].filter(r=>r[1]);
   openSheet(`<div class="phd"><button type="button" data-act="close">닫기</button><b></b><button type="button" class="done" data-act="editBean" data-id="${esc(id)}">편집</button></div>
   <div class="dhero">${pic(b&&b.photo)}</div>
   <div class="kicker" style="color:var(--sub);font-weight:600">${esc(b.status||'개봉 전')} ${peakBadge(s.peak)}</div><h2 class="dtitle">${esc(b.name)}</h2>
   ${(b.notes||[]).length?`<div class="chips" style="padding:12px 0 0">${b.notes.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</div>`:''}
   ${s.pct!=null&&b.status!=='다 마심'?`<div class="meter" style="height:8px;margin-top:16px"><i style="width:${Math.round(s.pct*100)}%"></i></div>`:''}
   <div class="btns">${b.status==='개봉 전'?`<button class="pill" data-act="beanStatus" data-id="${esc(id)}" data-v="마시는 중">봉투 뜯었어요</button>`:''}${b.status==='마시는 중'?`<button class="pill gray" data-act="beanStatus" data-id="${esc(id)}" data-v="다 마심">다 마셨어요</button>`:''}${b.status==='다 마심'?`<button class="pill gray" data-act="beanStatus" data-id="${esc(id)}" data-v="마시는 중">다시 마시는 중으로</button>`:''}${/^https:\/\//.test(b.link||'')?`<a class="pill ghost" style="text-decoration:none" href="${esc(b.link)}" target="_blank" rel="noopener">구입처</a>`:''}</div>
+  <button class="pill gray" style="margin:0 0 16px" data-act="rebuy" data-id="${esc(id)}">같은 원두 다시 등록</button>
   <dl class="dl">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
   <div class="lbl">이 원두로 마신 기록 · ${L.length}잔</div>${L.length?`<div class="group">${L.map(brewRow).join('')}</div>`:'<div class="empty">아직 기록이 없어요.</div>'}`,'bean',id)}
 
@@ -469,17 +543,19 @@ function beanDetail(id){const b=bean(id);if(!b)return;const s=stat(b);const L=so
 function beanForm(id,pre){const b=pre||bean(id)||{status:'개봉 전',type:'싱글 오리진',grams:250,roastLevel:S.menu.roast[0]||''};
   const A=k=>S.beans.map(x=>x[k]);
   openSheet(`<form id="frm" data-kind="bean" data-id="${esc(id||'')}">${hd(id?'원두 편집':'새 원두')}
-  <div class="photo"><span class="thumb" id="ph">${pic(b&&b.photo)}</span><input type="hidden" name="photo" value="${esc(b.photo||'')}"><div class="acts"><label class="pill gray" style="cursor:pointer">${b.photo?'사진 바꾸기':'사진 추가'}<input type="file" accept="image/*" hidden id="phin"></label><span class="note" id="phmsg" style="margin:0">봉투 사진을 찍거나 앨범에서 고르세요.</span></div></div>
+  <div class="photo"><span class="thumb" id="ph">${pic(b&&b.photo)}</span><input type="hidden" name="photo" value="${esc(b.photo||'')}"><div class="acts"><label class="pill gray" style="cursor:pointer">${b.photo?'사진 바꾸기':'사진 추가'}<input type="file" accept="image/*" hidden id="phin"></label><span class="note" id="phmsg" style="margin:0">봉투 사진을 찍거나 앨범에서 골라요.</span></div></div>
   <div class="lbl">필수 정보</div><div class="fg">${fld('원두명','name',b.name,'text','required placeholder="예: Colombia Servio Botina"')}
   <div class="f"><span>구분</span>${segF('type',[['싱글 오리진','싱글'],['블렌드','블렌드']],b.type)}</div>
-  ${fld('로스터리','roastery',b.roastery,'text','list="dlR"')}${fld('국가','country',b.country,'text','list="dlC"')}${fld('가공 방식','process',b.process,'text','list="dlP"')}</div>
+  ${fld('로스터리','roastery',b.roastery,'text','list="dlR"')}${fld('가공 방식','process',b.process,'text','list="dlP"')}</div>
+  <div class="lbl">국가 · 여러 개 고를 수 있어요</div><div class="fg">${mchips('country',[...S.menu.countries,...S.beans.flatMap(x=>asList(x.country))],asList(b.country),true,'목록에 없으면 입력 후 Enter')}</div>
+  <div class="lbl">품종 · 여러 개 고를 수 있어요</div><div class="fg">${mchips('variety',[...S.menu.varieties,...S.beans.flatMap(x=>asList(x.variety))],asList(b.variety),true,'목록에 없으면 입력 후 Enter')}</div>
   <div class="lbl">상태</div><div class="fg"><div class="f">${segF('status',[['개봉 전','개봉 전'],['마시는 중','마시는 중'],['다 마심','다 마심']],b.status)}</div></div>
-  <div class="lbl">상세 정보</div><div class="fg">${fld('지역','region',b.region)}${fld('농장','farm',b.farm)}${fld('생산자','producer',b.producer)}${fld('품종','variety',(b.variety||[]).join(', '),'text','placeholder="쉼표로 구분"')}${fld('고도','altitude',b.altitude,'text','placeholder="예: 1800-2000m"')}
+  <div class="lbl">상세 정보</div><div class="fg">${fld('지역','region',b.region)}${fld('농장','farm',b.farm)}${fld('생산자','producer',b.producer)}${fld('고도','altitude',b.altitude,'text','placeholder="예: 1800-2000m"')}
   <label class="f"><span>로스팅 포인트</span><select name="roastLevel">${[...new Set([...S.menu.roast,b.roastLevel].filter(Boolean))].map(o=>`<option ${b.roastLevel===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>
-  ${fld('로스팅 날짜','roastDate',b.roastDate,'date')}${fld('구매 날짜','buyDate',b.buyDate||today(),'date')}${fld('구입 g','grams',b.grams,'number','inputmode="decimal"')}${fld('구입 가격','price',b.price,'number','inputmode="numeric" placeholder="원"')}${fld('구매 링크','link',b.link,'url','placeholder="https://"')}</div>
+  ${fld('로스팅 날짜','roastDate',b.roastDate,'date')}${fld('수령 날짜','buyDate',b.buyDate||today(),'date')}${fld('구입 g','grams',b.grams,'number','inputmode="decimal"')}${fld('구입 가격','price',b.price,'number','inputmode="numeric" placeholder="원"')}${fld('구매 링크','link',b.link,'url','placeholder="https://"')}</div>
   <div class="lbl">로스터리 컵노트</div><div class="fg"><label class="f col"><span>쉼표로 구분해 적어요</span><input name="notes" value="${esc((b.notes||[]).join(', '))}" placeholder="Pomegranate, Lime zest"></label><label class="f col"><span>메모</span><textarea name="memo">${esc(b.memo||'')}</textarea></label></div>
   ${id?`<div class="btns" style="justify-content:center"><button type="button" class="pill red" data-act="delBean" data-id="${esc(id)}">원두 삭제</button></div>`:''}
-  ${dl('dlR',A('roastery'))}${dl('dlC',[...S.menu.countries,...A('country')])}${dl('dlP',[...S.menu.process,...A('process')])}</form>`,'beanForm',id)}
+  ${dl('dlR',A('roastery'))}${dl('dlP',[...S.menu.process,...A('process')])}</form>`,'beanForm',id)}
 
 async function shrink(file,max,q=.86){try{const bm=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',q))}catch(e){return file}}
 async function onPhotos(files){const msg=$('#phmsg');if(!files.length)return;const f=$('#frm');
@@ -489,20 +565,21 @@ async function onPhotos(files){const msg=$('#phmsg');if(!files.length)return;con
 function recipeDetail(id){const r=recipe(id);if(!r)return;const st=(r.steps||[]).slice().sort((a,b)=>a.t-b.t);let cum=0;
   const L=S.brews.filter(x=>x.recipeId===id&&x.score!=null&&x.score!=='');const avg=L.length?L.reduce((a,x)=>a+Number(x.score),0)/L.length:null;
   openSheet(`<div class="phd"><button type="button" data-act="close">닫기</button><b></b><button type="button" class="done" data-act="editRecipe" data-id="${esc(id)}">편집</button></div>
-  <h2 class="dtitle">${esc(r.name)}</h2><div class="note" style="font-size:15px">${esc([(r.drink||[]).join('/'),r.dripper,r.roast&&r.roast.length?'권장 '+r.roast.join(', '):''].filter(Boolean).join(' · '))}</div>
+  <h2 class="dtitle">${esc(r.name)}</h2><div class="note" style="font-size:15px">${esc([asList(r.drink).map(normDrink).join(' / '),r.dripper,r.roast&&r.roast.length?'권장 '+r.roast.join(', '):''].filter(Boolean).join(' · '))}</div>
   <div class="btns"><button class="pill" data-act="timer" data-id="${esc(id)}">${PLAY}추출 시작</button>${/^https:\/\//.test(r.video||'')?`<a class="pill ghost" style="text-decoration:none" href="${esc(r.video)}" target="_blank" rel="noopener">영상 보기</a>`:''}</div>
   <div class="kpi">${grs().map(g=>`<div><b class="num">${esc(recoClicks(r,g.id,r.dose)??'–')}</b><span>${esc(g.name)} 클릭 · 2인분 ${esc(recoClicks(r,g.id,S.set.heavy)??'–')}</span></div>`).join('')}</div>
   <dl class="dl" style="margin-top:12px">${[['원두량',r.dose?r.dose+'g':''],['총 물량',r.water?r.water+'g'+(r.dose?` (1:${r1(r.water/r.dose)})`:''):''],['물 온도',r.temp?r.temp+'℃':''],['분쇄도',r.grind!=null&&r.grind!==''?`${grName(r.grinder||'C40')} ${r.grind}클릭`:''],['추출 시간',r.time],['필터',r.filter],['평균 점수',avg!=null?`${r1(avg)} (${L.length}번)`:'']].filter(x=>x[1]).map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
   <div class="lbl">푸어링 단계</div>${st.length?`<div class="steps">${st.map(s=>{cum+=Number(s.add)||0;return`<div><i class="num">${esc(mmss(s.t))}</i><span>${esc(s.name)}</span><em class="num">${s.add?'+'+esc(s.add)+'g → '+esc(cum)+'g':''}</em></div>`}).join('')}</div>`:'<div class="empty">단계가 없어요. 편집에서 추가하세요.</div>'}`,'recipe',id)}
 
 const stepRow=(s={})=>`<div class="steprow"><input aria-label="시작 시간" placeholder="0:00" value="${esc(s.t!=null?mmss(s.t):'')}" inputmode="numeric"><input aria-label="단계 이름" placeholder="뜸들이기" value="${esc(s.name||'')}"><input aria-label="붓는 양 g" placeholder="+g" value="${esc(s.add??'')}" inputmode="decimal"><button type="button" class="x" data-act="rmStep" aria-label="단계 삭제">−</button></div>`;
-function recipeForm(id){const r=recipe(id)||{grinder:'C40',drink:['Hot'],roast:[],steps:[]};
+function recipeForm(id){const r=recipe(id)||{grinder:'C40',drink:['HOT'],roast:[],steps:[]};
   openSheet(`<form id="frm" data-kind="recipe" data-id="${esc(id||'')}">${hd(id?'레시피 편집':'새 레시피')}
   <div class="fg" style="margin-top:4px">${fld('레시피명','name',r.name,'text','required placeholder="예: 정인성 4664 국룰"')}</div>
+  <div class="lbl">음료 타입 · 둘 다 고를 수 있어요</div><div class="fg">${mchips('drink',['HOT','ICE'],asList(r.drink).map(normDrink),false)}</div>
   <div class="lbl">분쇄도 · 레시피에 적힌 그라인더 기준</div><div class="fg"><div class="f">${segF('grinder',[['C40','코만단테'],...grs().map(g=>[g.id,g.name])],r.grinder||'C40')}</div>${fld('클릭','grind',r.grind,'number','inputmode="decimal"')}</div>
   <div class="lbl">기본값</div><div class="fg">${fld('원두량 g','dose',r.dose,'number','inputmode="decimal"')}${fld('총 물량 g','water',r.water,'number','inputmode="decimal"')}${fld('물 온도 ℃','temp',r.temp,'number','inputmode="decimal"')}${fld('추출 시간','time',r.time,'text','placeholder="3:10"')}</div>
   <div class="lbl">푸어링 단계 · 시작 시간, 이름, 붓는 양</div><div class="fg" id="steps">${(r.steps||[]).slice().sort((a,b)=>a.t-b.t).map(stepRow).join('')||stepRow()}</div><div class="btns"><button type="button" class="pill gray" data-act="addStep">${PLUS}단계 추가</button></div>
-  <div class="lbl">그 밖의 정보</div><div class="fg">${fld('음료 타입','drink',(r.drink||[]).join(', '),'text','placeholder="Hot, Iced"')}${fld('드리퍼','dripper',r.dripper)}${fld('필터','filter',r.filter)}${fld('권장 로스팅','roast',(r.roast||[]).join(', '),'text','placeholder="Light, Medium"')}${fld('영상','video',r.video,'url','placeholder="https://youtube.com/…"')}</div>
+  <div class="lbl">그 밖의 정보</div><div class="fg">${fld('드리퍼','dripper',r.dripper)}${fld('필터','filter',r.filter)}${fld('권장 로스팅','roast',(r.roast||[]).join(', '),'text','placeholder="Light, Medium"')}${fld('영상','video',r.video,'url','placeholder="https://youtube.com/…"')}</div>
   ${id?`<div class="btns" style="justify-content:center"><button type="button" class="pill red" data-act="delRecipe" data-id="${esc(id)}">레시피 삭제</button></div>`:''}</form>`,'recipeForm',id)}
 
 /* brew form */
@@ -513,22 +590,23 @@ function brewForm(id,pre){const ex=S.brews.find(x=>x.id===id);const r0=lastRecip
   <div class="fg" style="margin-top:4px">${fld('날짜','date',x.date,'date')}
   <label class="f"><span>원두</span><select name="beanId"><option value="">선택 안 함</option>${bs.map(b=>`<option value="${esc(b.id)}" ${b.id===x.beanId?'selected':''}>${esc(b.name)}${b.status==='다 마심'?' (다 마심)':''}</option>`).join('')}</select></label>
   <label class="f"><span>레시피</span><select name="recipeId"><option value="">선택 안 함</option>${S.recipes.map(r=>`<option value="${esc(r.id)}" ${r.id===x.recipeId?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>
+  <div class="f"><span>음료</span>${segF('drink',[['HOT','HOT'],['ICE','ICE']],x.drink||normDrink(asList(recipe(x.recipeId)?.drink)[0]||'HOT'))}</div>
   <div class="f"><span>그라인더</span>${segF('grinder',grs().map(g=>[g.id,g.name]),x.grinder||defG())}</div>
   ${fld('원두량 g','dose',x.dose,'number','inputmode="decimal"')}</div>
   <div class="lbl">분쇄도</div><div class="reco"><div><span>추천 클릭</span><br><b class="num" id="rc">–</b></div><div style="text-align:right;flex:1"><span id="rcw"></span></div></div>
   <div class="fg" style="margin-top:8px">${fld('실제 클릭','clicks',x.clicks,'number','inputmode="decimal" id="clk"')}</div><div class="note">추천대로 갈았다면 비워 두세요.</div>
   <div class="lbl">물</div><div class="fg">${fld('물 온도 ℃','temp',x.temp,'number','inputmode="decimal"')}${fld('총 물량 g','water',x.water,'number','inputmode="decimal"')}</div>
+  <div class="lbl">자동 계산</div><div class="fg"><div class="f"><span>원가</span><b class="auto num" id="cv">–</b></div><div class="f"><span>비율</span><b class="auto num" id="rv">–</b></div><div class="f"><span>로스팅 경과일</span><b class="auto num" id="dv">–</b></div></div>
   <div class="lbl">점수</div><div class="scorebox"><div class="v"><button type="button" data-act="sc" data-v="-0.5" aria-label="0.5점 내리기">−</button><b class="num" id="scv">${esc(x.score)}</b><button type="button" data-act="sc" data-v="0.5" aria-label="0.5점 올리기">+</button></div><input type="range" name="score" min="0" max="100" step="0.5" value="${esc(x.score)}" aria-label="점수"></div>
   <div class="lbl">느낀 맛</div><div class="fg"><div class="chips" id="tchips"></div><label class="f"><span>맛 추가</span><input id="tadd" placeholder="입력 후 Enter" enterkeyhint="done"></label></div><input type="hidden" name="tastes" value="${esc(JSON.stringify(x.tastes||[]))}">
   <div class="lbl">한줄평 · 메모</div><div class="fg"><label class="f col"><span>한줄평</span><input name="note" value="${esc(x.note||'')}" placeholder="예: 라임이 먼저, 식으면서 석류 단맛"></label><label class="f col"><span>메모</span><textarea name="memo">${esc(x.memo||'')}</textarea></label></div>
-  <div class="calc" id="calc"></div>
   ${id?`<div class="btns" style="justify-content:center"><button type="button" class="pill red" data-act="delBrew" data-id="${esc(id)}">기록 삭제</button></div>`:''}</form>`,'brewForm',id);
   brewLive();tChips();}
 function brewLive(){const f=$('#frm');if(!f||f.dataset.kind!=='brew')return;const r=recipe(f.recipeId.value),g=f.grinder.value,dose=numOr(f.dose.value);
   const rc=recoClicks(r,g,dose);$('#rc').textContent=rc??'–';$('#clk').placeholder=rc!=null?String(rc):'';
   $('#rcw').textContent=r?`${r.name}${r.grind!=null&&r.grind!==''?` · ${grName(r.grinder||'C40')} ${r.grind}클릭 기준`:''}${dose!=null&&dose>=S.set.heavy?` · ${S.set.heavy}g 이상 보정`:''}`:'레시피를 고르면 추천해 드려요';
   const x={beanId:f.beanId.value,date:f.date.value,dose,water:numOr(f.water.value)};const ra=roastAt(x),c=cost(x),rt=ratio(x);
-  $('#calc').innerHTML=[ra!=null?`<span class="badge">로스팅 ${esc(ra)}일째</span>`:'',rt?`<span class="badge">${esc(rt)}</span>`:'',c?`<span class="badge">한 잔 ${esc(won(c))}</span>`:''].join('');
+  $('#cv').textContent=c?won(c):(x.beanId?'원두 가격·g을 넣으면 계산돼요':'–');$('#rv').textContent=rt||'–';$('#dv').textContent=ra!=null?ra+'일':(x.beanId?'원두에 로스팅 날짜가 없어요':'–');
   $('#scv').textContent=f.score.value;}
 function tChips(){const f=$('#frm');if(!f)return;let sel=[];try{sel=JSON.parse(f.tastes.value)}catch(e){}
   const b=bean(f.beanId.value);const freq={};S.brews.forEach(x=>(x.tastes||[]).forEach(t=>freq[t]=(freq[t]||0)+1));
@@ -539,14 +617,14 @@ function tChips(){const f=$('#frm');if(!f)return;let sel=[];try{sel=JSON.parse(f
 function settingsForm(){const s=S.set,m=S.menu;const kb=Math.round(usage()/1024);
   const upDown=(kind,i,n)=>`<button type="button" class="mini" data-act="mv" data-k="${kind}" data-i="${i}" data-v="-1" aria-label="위로" ${i===0?'disabled':''}>↑</button><button type="button" class="mini" data-act="mv" data-k="${kind}" data-i="${i}" data-v="1" aria-label="아래로" ${i===n-1?'disabled':''}>↓</button>`;
   openSheet(`<form id="frm" data-kind="settings"><div class="phd"><span style="min-width:60px"></span><b>설정</b><button type="button" class="done" data-act="close">완료</button></div>
-  <div class="note" style="margin:0 4px">바꾼 내용은 바로 저장돼요.</div>
+  <div class="note" style="margin:0 4px">바꾼 내용은 바로 저장돼요.${(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'':' 사파리에서 공유 → 홈 화면에 추가한 뒤 아이콘으로 열어야 기록이 오래 안전하게 남아요.'}</div>
   <div class="lbl">탭 메뉴 · 이름, 순서, 보이기</div><div class="fg">${m.tabs.map((t,i)=>`<div class="erow"><input data-me="tab" data-i="${i}" value="${esc(t.name)}" aria-label="탭 이름"><label class="tog"><input type="checkbox" data-me="tabshow" data-i="${i}" ${t.show!==false?'checked':''}><span>보이기</span></label>${upDown('tabs',i,m.tabs.length)}</div>`).join('')}</div>
   <div class="lbl">그라인더 · 코만단테 1클릭당 클릭 수, 2인분일 때 더 굵게</div><div class="fg"><div class="erow ghd"><span style="flex:1">이름</span><span style="width:64px;text-align:center">배율</span><span style="width:64px;text-align:center">2인분+</span><span style="width:36px"></span></div>${m.grinders.map((g,i)=>`<div class="erow g"><input data-me="gname" data-i="${i}" value="${esc(g.name)}" aria-label="그라인더 이름"><input data-me="gratio" data-i="${i}" value="${esc(g.ratio)}" inputmode="decimal" aria-label="배율"><input data-me="gbump" data-i="${i}" value="${esc(g.bump)}" inputmode="numeric" aria-label="2인분 보정"><button type="button" class="mini x" data-act="rmItem" data-k="grinders" data-i="${i}" aria-label="삭제">×</button></div>`).join('')}<div class="erow"><button type="button" class="pill gray" style="min-height:40px;font-size:15px" data-act="addGrinder">${PLUS}그라인더 추가</button></div></div>
   <div class="note" style="margin:6px 4px 0">예: 코만단테 26클릭이면 ${m.grinders.map(g=>esc(g.name)+' '+Math.round(26*(Number(g.ratio)||1))+'클릭').join(', ')||'–'}</div>
   <div class="lbl">추출 기본값</div><div class="fg">${fld('2인분 기준 g','heavy',s.heavy,'number','inputmode="decimal"')}<div class="f"><span>기본 그라인더</span>${segF('grinder',m.grinders.map(g=>[g.id,g.name]),defG())}</div><div class="f"><span>음성 안내</span>${segF('voice',[['true','켜기'],['false','끄기']],String(s.voice!==false))}</div></div>
   <div class="lbl">맛 시기 · 로스팅 후 날짜</div><div class="fg">${fld('휴지 기간 (일)','rest',s.rest,'number','inputmode="numeric"')}${fld('맛있을 때 끝 (일)','peak',s.peak,'number','inputmode="numeric"')}</div>
-  ${LISTS.map(([k,label])=>`<div class="lbl">${esc(label)} 목록</div><div class="fg">${(m[k]||[]).map((it,i,a)=>`<div class="erow"><input data-me="li" data-k="${k}" data-i="${i}" value="${esc(it)}" aria-label="${esc(label)}">${upDown(k,i,a.length)}<button type="button" class="mini x" data-act="rmItem" data-k="${k}" data-i="${i}" aria-label="삭제">×</button></div>`).join('')}<div class="erow"><input id="add-${k}" placeholder="새 항목" enterkeyhint="done"><button type="button" class="mini add" data-act="addItem" data-k="${k}">추가</button></div></div>`).join('')}
-  <div class="lbl">백업과 복원</div><div class="fg"><div class="f col"><span>${s.lastBackup?'마지막 백업 '+esc(md(s.lastBackup)):'아직 백업한 적이 없어요'} · 사용 중 약 ${kb>=1024?(kb/1024).toFixed(1)+'MB':kb+'KB'} / 약 5MB. 백업 파일을 파일 앱의 iCloud Drive에 저장해 두면 휴대폰을 바꿔도 이어 쓸 수 있어요.</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0"><button type="button" class="pill" data-act="exportMake" id="expbtn">백업 파일 만들기</button><label class="pill gray" style="cursor:pointer">백업 불러오기<input type="file" accept=".json,application/json" hidden id="jsonin"></label></div><span id="expmsg" class="note" style="margin:0"></span></div></div>
+  ${LISTS.map(([k,label])=>`<details class="ld"><summary>${esc(label)} 목록 <span>${(m[k]||[]).length}개</span></summary><div class="fg">${(m[k]||[]).map((it,i,a)=>`<div class="erow"><input data-me="li" data-k="${k}" data-i="${i}" value="${esc(it)}" aria-label="${esc(label)}">${upDown(k,i,a.length)}<button type="button" class="mini x" data-act="rmItem" data-k="${k}" data-i="${i}" aria-label="삭제">×</button></div>`).join('')}<div class="erow"><input id="add-${k}" placeholder="새 항목" enterkeyhint="done"><button type="button" class="mini add" data-act="addItem" data-k="${k}">추가</button></div></div></details>`).join('')}
+  <div class="lbl">백업과 복원</div><div class="fg"><div class="f col"><span>${s.lastBackup?'마지막 백업 '+esc(md(s.lastBackup)):'아직 백업한 적이 없어요'} · 기록 ${kb>=1024?(kb/1024).toFixed(1)+'MB':kb+'KB'} / 약 5MB · 사진 ${Object.keys(PH).length}장(사진은 따로 저장돼 넉넉해요). 백업 파일을 파일 앱의 iCloud Drive에 저장해 두면 휴대폰을 바꿔도 이어 쓸 수 있어요.</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0"><button type="button" class="pill" data-act="exportMake" id="expbtn">백업 파일 만들기</button><label class="pill gray" style="cursor:pointer">백업 불러오기<input type="file" accept=".json,application/json" hidden id="jsonin"></label></div><span id="expmsg" class="note" style="margin:0"></span></div></div>
   <div class="lbl">노션에서 가져오기</div><div class="fg"><div class="f col"><span>노션의 원두, 레시피, 마신 기록 표를 각각 CSV로 내보낸 뒤 한꺼번에 골라 주세요. 같은 이름은 덮어써요.</span><label class="pill gray" style="cursor:pointer;margin:6px 0">CSV 파일 고르기<input type="file" accept=".csv,text/csv" multiple hidden id="csvin"></label><span id="impmsg" class="note" style="margin:0"></span></div></div>
   <div class="lbl">Claude 앱에서 옮겨 오기</div><div class="fg"><label class="f col"><span>Claude 커피 노트 설정의 '모든 데이터 복사'로 복사한 내용을 붙여 넣으세요. 사진은 옮겨지지 않아요.</span><textarea id="pastein" placeholder="여기에 붙여넣기"></textarea></label><div class="f col"><button type="button" class="pill gray" data-act="pasteImport" style="margin:4px 0">붙여넣은 내용 가져오기</button></div></div>
   <div class="lbl">초기화</div><div class="fg"><div class="f col"><span>메뉴 초기화는 탭 이름, 그라인더, 목록만 처음대로 돌려요. 기록은 그대로예요.</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0"><button type="button" class="pill gray" data-act="resetMenu">메뉴 초기화</button><button type="button" class="pill red" data-act="resetAll">모든 기록 삭제</button></div></div></div>
@@ -561,19 +639,19 @@ function settingsLive(t){const m=S.menu,i=Number(t.dataset.i);const me=t.dataset
   const f=t.form;if(!f||f.dataset.kind!=='settings')return false;
   const v=n=>f.elements[n]?.value?.trim()??'';
   saveSettings({...S.set,heavy:numOr(v('heavy'),DEF.heavy),grinder:v('grinder')||defG(),rest:numOr(v('rest'),DEF.rest),peak:numOr(v('peak'),DEF.peak),voice:v('voice')!=='false'});render();return true}
-function reopenSettings(){const y=$('#panel').scrollTop;settingsForm();$('#panel').scrollTop=y}
+function reopenSettings(){const y=$('#panel').scrollTop;const open=[...document.querySelectorAll('.ld')].map(d=>d.open);settingsForm();document.querySelectorAll('.ld').forEach((d,i)=>{if(open[i])d.open=true});$('#panel').scrollTop=y}
 function addListItem(k){const inp=$('#add-'+k);const v=inp?.value.trim();if(!v){toast('추가할 내용을 적어 주세요');return}const a=S.menu[k]||(S.menu[k]=[]);if(a.includes(v)){toast('이미 있어요');return}a.push(v);saveMenu();reopenSettings()}
 
 /* ---------- save handlers ---------- */
 const list=v=>String(v||'').split(/[,，]/).map(s=>s.trim()).filter(Boolean);
 async function submitForm(f){const k=f.dataset.kind,id=f.dataset.id||uid(),v=n=>f.elements[n]?.value?.trim()??'';
-  if(k==='bean'){const old=bean(id)||{};const o={...old,id,name:v('name'),photo:v('photo'),type:v('type'),roastery:v('roastery'),country:v('country'),region:v('region'),farm:v('farm'),producer:v('producer'),variety:list(v('variety')),altitude:v('altitude'),process:v('process'),roastLevel:v('roastLevel'),roastDate:v('roastDate'),buyDate:v('buyDate'),grams:numOr(v('grams')),price:numOr(v('price')),link:v('link'),notes:list(v('notes')),status:v('status')||'개봉 전',memo:v('memo'),updatedAt:Date.now()};
+  if(k==='bean'){const old=bean(id)||{};const o={...old,id,name:v('name'),photo:v('photo'),type:v('type'),roastery:v('roastery'),country:mcGet(f,'country'),region:v('region'),farm:v('farm'),producer:v('producer'),variety:mcGet(f,'variety'),altitude:v('altitude'),process:v('process'),roastLevel:v('roastLevel'),roastDate:v('roastDate'),buyDate:v('buyDate'),grams:numOr(v('grams')),price:numOr(v('price')),link:v('link'),notes:list(v('notes')),status:v('status')||'개봉 전',memo:v('memo'),updatedAt:Date.now()};
     if(!o.name){toast('원두명을 적어 주세요');return}if(await save('beans',o)){closeSheet();toast('원두를 저장했어요')}}
   if(k==='recipe'){const steps=[...f.querySelectorAll('.steprow')].map(r=>{const i=r.querySelectorAll('input');return{t:sec(i[0].value)??0,name:i[1].value.trim(),add:numOr(i[2].value,0)}}).filter(s=>s.name||s.add).sort((a,b)=>a.t-b.t);
-    const o={...(recipe(id)||{}),id,name:v('name'),grinder:v('grinder')||'C40',grind:numOr(v('grind')),dose:numOr(v('dose')),water:numOr(v('water')),temp:numOr(v('temp')),time:v('time'),steps,drink:list(v('drink')),dripper:v('dripper'),filter:v('filter'),roast:list(v('roast')),video:v('video'),updatedAt:Date.now()};
+    const o={...(recipe(id)||{}),id,name:v('name'),grinder:v('grinder')||'C40',grind:numOr(v('grind')),dose:numOr(v('dose')),water:numOr(v('water')),temp:numOr(v('temp')),time:v('time'),steps,drink:mcGet(f,'drink'),dripper:v('dripper'),filter:v('filter'),roast:list(v('roast')),video:v('video'),updatedAt:Date.now()};
     if(!o.name){toast('레시피명을 적어 주세요');return}if(await save('recipes',o)){closeSheet();toast('레시피를 저장했어요')}}
   if(k==='brew'){let t=[];try{t=JSON.parse(f.tastes.value)}catch(e){}const old=S.brews.find(x=>x.id===id)||{};
-    const o={...old,id,date:v('date')||today(),beanId:v('beanId'),recipeId:v('recipeId'),grinder:v('grinder'),dose:numOr(v('dose')),clicks:numOr(v('clicks')),temp:numOr(v('temp')),water:numOr(v('water')),score:numOr(v('score')),tastes:t,note:v('note'),memo:v('memo'),createdAt:old.createdAt||Date.now()};
+    const o={...old,id,date:v('date')||today(),beanId:v('beanId'),recipeId:v('recipeId'),grinder:v('grinder'),dose:numOr(v('dose')),clicks:numOr(v('clicks')),temp:numOr(v('temp')),water:numOr(v('water')),score:numOr(v('score')),tastes:t,note:v('note'),memo:v('memo'),createdAt:old.createdAt||Date.now(),drink:v('drink')||'HOT'};{const c=cost(o),ra=roastAt(o);o.cost=c?Math.round(c):null;o.ratio=ratio(o)||'';o.roastDays=ra}
     if(await save('brews',o)){closeSheet();toast('기록했어요');const b=bean(o.beanId);if(b&&b.status==='개봉 전')save('beans',{...b,status:'마시는 중'})}}
 }
 
@@ -594,7 +672,7 @@ async function importCSV(files){const msg=$('#impmsg');const sets={b:[],r:[],x:[
   let done=0;const tick=()=>{msg.textContent=`가져오는 중… ${++done}/${total}`};
   const nameMap={b:{},r:{}};S.beans.forEach(b=>nameMap.b[b.name]=b);S.recipes.forEach(r=>nameMap.r[r.name]=r);
   for(const o of sets.b){const name=pick(o,'원두명','이름','Name');if(!name){tick();continue}const old=nameMap.b[name]||{};const st=pick(o,'상태');
-    const b={...old,id:old.id||uid(),name,type:pick(o,'구분')||old.type||'싱글 오리진',roastery:pick(o,'로스터리'),country:pick(o,'국가'),region:pick(o,'지역'),farm:pick(o,'농장'),producer:pick(o,'생산자'),variety:list(pick(o,'품종')),altitude:pick(o,'고도'),process:pick(o,'가공 방식','가공방식'),roastLevel:pick(o,'로스팅 포인트')||old.roastLevel||'',roastDate:dateL(pick(o,'로스팅 날짜')),buyDate:dateL(pick(o,'구매 날짜')),grams:numL(pick(o,'구입 g','구입g')),price:numL(pick(o,'구입 가격','구입가격')),link:pick(o,'구매 링크'),notes:list(pick(o,'컵노트')),status:/다\s*마/.test(st)?'다 마심':/마시는|진행/.test(st)?'마시는 중':'개봉 전',photo:old.photo||'',updatedAt:Date.now()};
+    const b={...old,id:old.id||uid(),name,type:pick(o,'구분')||old.type||'싱글 오리진',roastery:pick(o,'로스터리'),country:asList(pick(o,'국가')),region:pick(o,'지역'),farm:pick(o,'농장'),producer:pick(o,'생산자'),variety:list(pick(o,'품종')),altitude:pick(o,'고도'),process:pick(o,'가공 방식','가공방식'),roastLevel:pick(o,'로스팅 포인트')||old.roastLevel||'',roastDate:dateL(pick(o,'로스팅 날짜')),buyDate:dateL(pick(o,'수령 날짜','구매 날짜')),grams:numL(pick(o,'구입 g','구입g')),price:numL(pick(o,'구입 가격','구입가격')),link:pick(o,'구매 링크'),notes:list(pick(o,'컵노트')),status:/다\s*마/.test(st)?'다 마심':/마시는|진행/.test(st)?'마시는 중':'개봉 전',photo:old.photo||'',updatedAt:Date.now()};
     await save('beans',b);nameMap.b[name]=b;tick()}
   for(const o of sets.r){const name=pick(o,'레시피명','이름','Name');if(!name){tick();continue}const old=nameMap.r[name]||{};
     const r={...old,id:old.id||uid(),name,grinder:grL(pick(o,'그라인더'))||'C40',grind:numL(pick(o,'분쇄도')),dose:numL(pick(o,'원두량')),water:numL(pick(o,'총 물량','총물량')),temp:numL(pick(o,'물 온도','물온도')),time:pick(o,'추출 시간'),drink:list(pick(o,'음료 타입')),dripper:pick(o,'드리퍼'),filter:pick(o,'필터'),roast:list(pick(o,'권장 로스팅')),video:pick(o,'영상'),steps:old.steps||[],updatedAt:Date.now()};
@@ -608,11 +686,11 @@ async function importCSV(files){const msg=$('#impmsg');const sets={b:[],r:[],x:[
 
 /* ---------- backup ---------- */
 let backupFile=null;
-function makeBackup(){const msg=$('#expmsg'),btn=$('#expbtn');
-  const photos={};S.beans.forEach(b=>{if(b.photo&&PH[b.photo])photos[b.photo]=PH[b.photo]});
-  const data={app:'coffee-note',version:1,exportedAt:new Date().toISOString(),...snapshot(),photos};
+async function makeBackup(){if(pdbReady)await pdbReady;const msg=$('#expmsg'),btn=$('#expbtn');msg.textContent='백업 파일 만드는 중…';
+  const photos={};for(const b of S.beans){if(b.photo&&!photos[b.photo]&&pdb){try{const bl=await pGet(b.photo);if(bl){const d=await blobURL(bl);if(d)photos[b.photo]=d}}catch(e){}}}
+  const data={app:'coffee-note',version:2,exportedAt:new Date().toISOString(),...snapshot(),photos};
   backupFile=new File([JSON.stringify(data)],`커피노트-백업-${today()}.json`,{type:'application/json'});
-  msg.textContent=`원두 ${S.beans.length}개, 레시피 ${S.recipes.length}개, 기록 ${S.brews.length}개, 사진 ${Object.keys(photos).length}장, 메뉴 구성 포함 (${Math.max(1,Math.round(backupFile.size/1024))}KB)`;
+  msg.textContent=`원두 ${S.beans.length}개, 레시피 ${S.recipes.length}개, 기록 ${S.brews.length}개, 사진 ${Object.keys(photos).length}장, 메뉴 구성 포함 (${backupFile.size>1048576?(backupFile.size/1048576).toFixed(1)+'MB':Math.max(1,Math.round(backupFile.size/1024))+'KB'}). 아래 버튼을 눌러 저장하세요.`;
   btn.textContent='파일로 저장하기';btn.dataset.act='exportShare'}
 async function shareBackup(){if(!backupFile)return;let ok=false;
   try{if(navigator.canShare&&navigator.canShare({files:[backupFile]})){await navigator.share({files:[backupFile],title:'커피 노트 백업'});ok=true}}catch(e){if(e&&e.name==='AbortError'){toast('저장을 취소했어요');return}}
@@ -621,10 +699,10 @@ async function shareBackup(){if(!backupFile)return;let ok=false;
 async function importJSON(text,fromClaude){let d;try{d=JSON.parse(text)}catch(e){toast('백업 파일을 읽지 못했어요');return}
   if(!d||!Array.isArray(d.beans)||!Array.isArray(d.recipes)||!Array.isArray(d.brews)){toast('커피 노트 백업 파일이 아니에요');return}
   if(!await ask(`원두 ${d.beans.length}개, 레시피 ${d.recipes.length}개, 기록 ${d.brews.length}개${d.menu?'와 메뉴 구성':''}을 가져올까요? 같은 항목은 백업 내용으로 바뀌어요.`,'가져오기'))return;
-  const before=snapshot(),beforePH={...PH};const okId=v=>typeof v==='string'&&v.length<100;
+  if(pdbReady)await pdbReady;const before=clone(snapshot()),added=[];const okId=v=>typeof v==='string'&&v.length<100;
   try{
     const photos=d.photos&&typeof d.photos==='object'?d.photos:{};
-    for(const [id,url] of Object.entries(photos)){if(okId(id)&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(String(url))){localStorage.setItem(LSP+id,url);PH[id]=url}}
+    for(const [id,url] of Object.entries(photos)){if(okId(id)&&pdb&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(String(url))){const bl=dataURLBlob(url);if(bl){await pPut(id,bl);if(PH[id])URL.revokeObjectURL(PH[id]);PH[id]=URL.createObjectURL(bl);added.push(id)}}}
     for(const col of ['beans','recipes','brews'])for(const o of d[col]){if(!o||!okId(o.id))continue;const c=clone(o);if(col==='beans'&&c.photo&&!PH[c.photo])c.photo='';const a=S[col];const i=a.findIndex(x=>x.id===c.id);if(i>=0)a[i]=c;else a.push(c)}
     if(d.menu&&typeof d.menu==='object'){const nm={...clone(MENU_DEF)};for(const k of Object.keys(MENU_DEF))if(Array.isArray(d.menu[k]))nm[k]=clone(d.menu[k]);S.menu=nm}
     const ds=d.settings&&typeof d.settings==='object'?d.settings:null;
@@ -632,7 +710,7 @@ async function importJSON(text,fromClaude){let d;try{d=JSON.parse(text)}catch(e)
       const st={...S.set};for(const k of Object.keys(DEF))if(ds[k]!=null&&k!=='lastBackup')st[k]=ds[k];S.set={...DEF,...st}}
     if(!persist())throw new Error('quota');
     closeSheet();render();toast(fromClaude?'Claude 앱의 기록을 옮겨 왔어요':'백업을 불러왔어요')
-  }catch(e){S.beans=before.beans;S.recipes=before.recipes;S.brews=before.brews;S.set=before.settings;S.menu=before.menu;Object.keys(PH).forEach(k=>{if(!(k in beforePH)){try{localStorage.removeItem(LSP+k)}catch(_){}delete PH[k]}});toast('가져오지 못했어요. 저장 공간이 부족할 수 있어요')}}
+  }catch(e){S.beans=before.beans;S.recipes=before.recipes;S.brews=before.brews;S.set=before.settings;S.menu=before.menu;added.forEach(k=>delPhoto(k));toast('가져오지 못했어요. 저장 공간이 부족할 수 있어요')}}
 
 /* ---------- timer ---------- */
 const T={r:null,dose:18,run:false,base:0,start:0,idx:-1,raf:0,done:false};
@@ -640,7 +718,7 @@ function speak(text){if(S.set.voice===false)return;fallbackSpeak(text)}
 function fallbackSpeak(text){try{const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function tSteps(){const k=T.r.dose?T.dose/T.r.dose:1;let cum=0;return(T.r.steps||[]).slice().sort((a,b)=>a.t-b.t).map(s=>{const add=Math.round((Number(s.add)||0)*k);cum+=add;return{...s,add,cum}})}
 function tEnd(st){const e=sec(T.r.time);const last=st.length?st[st.length-1].t:0;return e&&e>last?e:last+40}
-function openTimer(id){const r=recipe(id);if(!r)return;closeSheet();Object.assign(T,{r,dose:r.dose||18,run:false,base:0,start:0,idx:-1,done:false});$('#timer').hidden=false;document.body.style.overflow='hidden';drawTimer();if(!(r.steps||[]).length)toast('레시피에 단계가 없어요. 시간만 재요.')}
+function openTimer(id,beanId){const r=recipe(id);if(!r)return;closeSheet();Object.assign(T,{r,beanId:beanId||'',dose:r.dose||18,run:false,base:0,start:0,idx:-1,done:false});$('#timer').hidden=false;document.body.style.overflow='hidden';drawTimer();if(!(r.steps||[]).length)toast('레시피에 단계가 없어요. 시간만 재요.')}
 function elapsed(){return T.base+(T.run?(performance.now()-T.start)/1000:0)}
 function drawTimer(){const st=tSteps(),end=tEnd(st),t=elapsed();let i=-1;st.forEach((s,j)=>{if(t>=s.t)i=j});const cur=st[i],nx=st[i+1];
   const segEnd=nx?nx.t:end;const p=cur?Math.min(1,(t-cur.t)/Math.max(1,segEnd-cur.t)):0;
@@ -665,16 +743,19 @@ document.addEventListener('click',async e=>{const tabB=e.target.closest('[data-t
     case'close':closeSheet();break;
     case'newBean':beanForm(null);break;case'editBean':beanForm(id);break;case'bean':beanDetail(id);break;
     case'newRecipe':recipeForm(null);break;case'editRecipe':recipeForm(id);break;case'recipe':recipeDetail(id);break;
-    case'newBrew':brewForm(null);break;case'editBrew':brewForm(id);break;
+    case'newBrew':brewForm(null,el.dataset.bean?{beanId:el.dataset.bean}:undefined);break;
+    case'dot':{const car=$('#car');const c=car&&car.querySelector('.bcard');if(c)car.scrollTo({left:Number(el.dataset.i)*(c.getBoundingClientRect().width+12),behavior:'smooth'});break}
+    case'mc':{const f=el.closest('form');const name=el.dataset.name;let a=mcGet(f,name);a=a.includes(v)?a.filter(x=>x!==v):[...a,v];f.elements[name].value=JSON.stringify(a);el.setAttribute('aria-pressed',a.includes(v));break}
+    case'rebuy':{const b=bean(id);if(b){const {id:_,...rest}=b;beanForm(null,{...rest,status:'개봉 전',roastDate:'',buyDate:today(),memo:''})}break}case'editBrew':brewForm(id);break;
     case'settings':settingsForm();break;
     case'beanF':S.beanF=v;render();break;case'brewV':S.brewV=v;render();break;
     case'calD':S.calD=S.calD===v?null:v;render();break;
     case'calMv':{const m=S.calM;let mm=m.m+Number(v),y=m.y;if(mm<0){mm=11;y--}if(mm>11){mm=0;y++}S.calM={y,m:mm};S.calD=null;render();break}
     case'segPick':{const g=el.parentElement;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));const inp=g.nextElementSibling;if(inp)inp.value=v;if(sheetKind==='settings'&&inp)settingsLive(inp);brewLive();break}
     case'beanStatus':{const b=bean(id);if(b&&await save('beans',{...b,status:v})){toast(v==='다 마심'?'다 마신 원두로 옮겼어요':'상태를 바꿨어요');beanDetail(id)}break}
-    case'delBean':if(await ask('이 원두를 삭제할까요? 마신 기록은 남아요.')){const ph=bean(id)?.photo;await del('beans',id);delPhoto(ph);closeSheet();toast('삭제했어요')}break;
-    case'delRecipe':if(await ask('이 레시피를 삭제할까요?')){await del('recipes',id);closeSheet();toast('삭제했어요')}break;
-    case'delBrew':if(await ask('이 기록을 삭제할까요?')){await del('brews',id);closeSheet();toast('삭제했어요')}break;
+    case'delBean':{const o=bean(id);if(o&&await ask('이 원두를 삭제할까요? 마신 기록은 남아요.')){await del('beans',id);closeSheet();toastUndo('원두를 삭제했어요',()=>save('beans',o))}break}
+    case'delRecipe':{const o=recipe(id);if(o&&await ask('이 레시피를 삭제할까요?')){await del('recipes',id);closeSheet();toastUndo('레시피를 삭제했어요',()=>save('recipes',o))}break}
+    case'delBrew':{const o=S.brews.find(x=>x.id===id);if(o&&await ask('이 기록을 삭제할까요?')){await del('brews',id);closeSheet();toastUndo('기록을 삭제했어요',()=>save('brews',o))}break}
     case'addStep':$('#steps').insertAdjacentHTML('beforeend',stepRow());break;
     case'rmStep':el.closest('.steprow').remove();break;
     case'sc':{const r=$('#frm').score;r.value=Math.min(100,Math.max(0,Number(r.value)+Number(v)));brewLive();break}
@@ -684,26 +765,28 @@ document.addEventListener('click',async e=>{const tabB=e.target.closest('[data-t
     case'addItem':addListItem(el.dataset.k);break;
     case'addGrinder':S.menu.grinders.push({id:'g'+uid().slice(0,8),name:'새 그라인더',ratio:1,bump:0});saveMenu();reopenSettings();break;
     case'resetMenu':if(await ask('탭 이름, 그라인더, 목록을 처음 상태로 돌릴까요? 기록은 그대로예요.','초기화')){S.menu=clone(MENU_DEF);saveMenu();reopenSettings();toast('메뉴를 초기화했어요')}break;
-    case'resetAll':if(await ask('원두, 레시피, 기록, 사진을 모두 지울까요? 되돌릴 수 없어요. 먼저 백업해 두세요.','모두 삭제')&&await ask('정말 모두 지울까요?','삭제')){Object.keys(PH).forEach(delPhoto);S.beans=[];S.recipes=[];S.brews=[];persist();closeSheet();render();toast('모든 기록을 지웠어요')}break;
+    case'resetAll':if(await ask('원두, 레시피, 기록, 사진을 모두 지울까요? 되돌릴 수 없어요. 먼저 백업해 두세요.','모두 삭제')&&await ask('정말 모두 지울까요?','삭제')){for(const k of Object.keys(PH))await delPhoto(k);S.beans=[];S.recipes=[];S.brews=[];persist();closeSheet();render();toast('모든 기록을 지웠어요')}break;
     case'exportMake':makeBackup();break;
     case'exportShare':shareBackup();break;
     case'pasteImport':{const t=$('#pastein').value.trim();if(!t){toast('붙여넣은 내용이 없어요');break}importJSON(t,true);break}
-    case'timer':openTimer(id);break;
+    case'timer':openTimer(id,el.dataset.bean);break;
     case'tClose':T.run=false;cancelAnimationFrame(T.raf);keepAwake(false);try{speechSynthesis.cancel()}catch(_){}$('#timer').hidden=true;document.body.style.overflow='';break;
     case'tToggle':if(T.run){T.base=elapsed();T.run=false;cancelAnimationFrame(T.raf);keepAwake(false)}else{T.start=performance.now();T.run=true;if(T.base===0)T.idx=-1;keepAwake(true);loop()}drawTimer();break;
     case'tReset':T.run=false;cancelAnimationFrame(T.raf);Object.assign(T,{base:0,idx:-1,done:false});keepAwake(false);drawTimer();break;
     case'tDose':if(!T.run&&elapsed()===0){T.dose=Math.max(5,T.dose+Number(v));drawTimer()}else toast('시작 전에만 바꿀 수 있어요');break;
     case'tVoice':{const nv=S.set.voice===false;S.set={...S.set,voice:nv};saveSettings(S.set);drawTimer();if(nv)speak('음성 안내를 켰어요');break}
-    case'tLog':{const r=T.r,dose=T.dose;$('#timer').hidden=true;document.body.style.overflow='';keepAwake(false);brewForm(null,{recipeId:r.id,dose,water:r.water&&r.dose?Math.round(r.water*dose/r.dose):r.water,temp:r.temp});break}
+    case'tLog':{const r=T.r,dose=T.dose;$('#timer').hidden=true;document.body.style.overflow='';keepAwake(false);brewForm(null,{...(T.beanId?{beanId:T.beanId}:{}),drink:normDrink(asList(r.drink)[0]||'HOT'),recipeId:r.id,dose,water:r.water&&r.dose?Math.round(r.water*dose/r.dose):r.water,temp:r.temp});break}
   }
 });
 $('#gear').onclick=settingsForm;
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#ask').hidden)return;if(!$('#sheet').hidden)closeSheet()}});
 document.addEventListener('submit',e=>{e.preventDefault();submitForm(e.target)});
-document.addEventListener('input',e=>{const f=e.target.form;if(f&&f.dataset.kind==='brew')brewLive()});
-document.addEventListener('change',e=>{const t=e.target;if(sheetKind==='settings'&&t.form&&t.form.dataset.kind==='settings'&&!t.type.match(/file/)&&t.id!=='pastein'&&!t.id.startsWith('add-')){settingsLive(t);return}if(t.id==='phin')onPhotos([...t.files]);if(t.id==='csvin')importCSV([...t.files]);if(t.id==='jsonin'&&t.files[0])t.files[0].text().then(x=>importJSON(x,false));const f=t.form;if(f&&f.dataset.kind==='brew'){if(t.name==='recipeId'){const r=recipe(t.value);if(r){if(r.dose)f.dose.value=r.dose;if(r.water)f.water.value=r.water;if(r.temp)f.temp.value=r.temp}}if(t.name==='beanId')tChips();brewLive()}});
-document.addEventListener('keydown',e=>{if(e.target.id&&e.target.id.startsWith('add-')&&e.key==='Enter'){e.preventDefault();addListItem(e.target.id.slice(4));return}if(e.target.form&&e.target.form.dataset.kind==='settings'&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.id==='tadd'&&e.key==='Enter'){e.preventDefault();const val=e.target.value.trim();if(!val)return;const f=$('#frm');let s=[];try{s=JSON.parse(f.tastes.value)}catch(_){}if(!s.includes(val))s.push(val);f.tastes.value=JSON.stringify(s);e.target.value='';tChips()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.mcq){const q=t.value.trim().toLowerCase();document.querySelectorAll(`[data-mcl="${t.dataset.mcq}"] .chip`).forEach(c=>{c.hidden=!!q&&c.getAttribute('aria-pressed')!=='true'&&!c.dataset.v.toLowerCase().includes(q)});return}
+  if(t.id==='q'){const q=t.value.trim().toLowerCase();S.q=t.value;document.querySelectorAll('.mgrp').forEach(g=>{let n=0;g.querySelectorAll('.row').forEach(r=>{const hit=!q||(r.dataset.s||'').includes(q);r.hidden=!hit;if(hit)n++});g.hidden=!n});const em=$('#qempty');if(em)em.hidden=!!document.querySelector('.mgrp:not([hidden])');return}
+  const f=t.form;if(f&&f.dataset.kind==='brew')brewLive()});
+document.addEventListener('change',e=>{const t=e.target;if(sheetKind==='settings'&&t.form&&t.form.dataset.kind==='settings'&&!t.type.match(/file/)&&t.id!=='pastein'&&!t.id.startsWith('add-')){settingsLive(t);return}if(t.id==='phin')onPhotos([...t.files]);if(t.id==='csvin')importCSV([...t.files]);if(t.id==='jsonin'&&t.files[0])t.files[0].text().then(x=>importJSON(x,false));const f=t.form;if(f&&f.dataset.kind==='brew'){if(t.name==='recipeId'){const r=recipe(t.value);if(r){if(r.dose)f.dose.value=r.dose;if(r.water)f.water.value=r.water;if(r.temp)f.temp.value=r.temp;const dk=asList(r.drink).map(normDrink);if(dk.length===1){const b=f.querySelector(`[data-name="drink"][data-v="${dk[0]}"]`);if(b)b.click()}}}if(t.name==='beanId')tChips();brewLive()}});
+document.addEventListener('keydown',e=>{if(e.target.dataset&&e.target.dataset.mcq&&e.key==='Enter'){e.preventDefault();const t=e.target,name=t.dataset.mcq,val=t.value.trim();if(!val)return;const f=t.form;let a=mcGet(f,name);const box=document.querySelector(`[data-mcl="${name}"]`);let chip=[...box.querySelectorAll('.chip')].find(c=>c.dataset.v.toLowerCase()===val.toLowerCase());if(!chip){box.insertAdjacentHTML('afterbegin',`<button type="button" class="chip" data-act="mc" data-name="${esc(name)}" data-v="${esc(val)}" aria-pressed="false">${esc(val)}</button>`);chip=box.firstElementChild}const v=chip.dataset.v;if(!a.includes(v))a.push(v);f.elements[name].value=JSON.stringify(a);chip.setAttribute('aria-pressed','true');t.value='';box.querySelectorAll('.chip').forEach(c=>c.hidden=false);return}if(e.target.id&&e.target.id.startsWith('add-')&&e.key==='Enter'){e.preventDefault();addListItem(e.target.id.slice(4));return}if(e.target.form&&e.target.form.dataset.kind==='settings'&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.id==='tadd'&&e.key==='Enter'){e.preventDefault();const val=e.target.value.trim();if(!val)return;const f=$('#frm');let s=[];try{s=JSON.parse(f.tastes.value)}catch(_){}if(!s.includes(val))s.push(val);f.tastes.value=JSON.stringify(s);e.target.value='';tChips()}});
 addEventListener('hashchange',()=>setTab(location.hash.slice(1),false));
 
 /* ---------- start ---------- */
