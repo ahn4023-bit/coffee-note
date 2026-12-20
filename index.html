@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="커피 노트">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>커피 노트</title>
+<meta name="description" content="개인용 홈브루잉 커피 기록 앱. 원두를 사진과 함께 등록하고, 레시피 단계를 타이머와 음성 안내로 따라 내린 뒤, 점수와 맛을 기록하고 캘린더와 통계로 돌아봅니다. 그라인더 클릭 수를 자동으로 변환해 줍니다. 흰 바탕에 큰 제목을 쓴 깔끔한 아이폰 앱 같은 디자인의 브루잉 노트, 커피 다이어리입니다.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--sub:light-dark(#6e6e73,#98989d);--line:light-dark(#e5e5ea,#2c2c2e);--fill:light-dark(#f2f2f7,#2c2c2e);--blue:light-dark(#0071e3,#2997ff);--green:light-dark(#248a3d,#30d158);--orange:light-dark(#c93400,#ff9f0a);--red:light-dark(#d70015,#ff453a);--bar:light-dark(rgba(245,245,247,.82),rgba(20,20,22,.82))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button,a,label,input,select{touch-action:manipulation}
+.top,.tabs,button{-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+h1,h2,h3{margin:0;letter-spacing:-.025em}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 20px 10px;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.top h1{font-size:34px;font-weight:700;line-height:1.1}
+.top .date{font-size:13px;font-weight:600;color:var(--sub);text-transform:none;margin-bottom:2px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:22px;color:var(--blue)}
+.icon-btn svg{width:26px;height:26px}
+main{max-width:760px;margin:0 auto;padding:8px 20px calc(110px + env(safe-area-inset-bottom))}
+.banner{margin:8px 0 16px;padding:12px 16px;border-radius:14px;background:var(--card);color:var(--sub);font-size:15px}
+</style>
+<header class="top">
+  <div><div class="date" id="topdate"></div><h1 id="ttl">오늘</h1></div>
+  <button class="icon-btn" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></svg></button>
+</header>
+<main id="view"><div class="banner">불러오는 중…</div></main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line)}
+.tabs button[hidden]{display:none}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;font-size:11px;font-weight:500;color:var(--sub)}
+.tabs svg{width:26px;height:26px}
+.tabs button[aria-current=page]{color:var(--blue)}
+</style>
+<nav class="tabs" aria-label="탭">
+  <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg><span class="lb">오늘</span></button>
+  <button data-tab="beans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="12" rx="6" ry="8.8" transform="rotate(35 12 12)"/><path d="M8.2 17.6c3.6-2.6 3.8-8.6 7.6-11.2"/></svg><span class="lb">원두</span></button>
+  <button data-tab="recipes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H5zM19 4h-4M19 4v14h-4"/></svg><span class="lb">레시피</span></button>
+  <button data-tab="brews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="lb">기록</span></button>
+  <button data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-7M10 20V5M15 20v-9M20 20v-5"/></svg><span class="lb">통계</span></button>
+</nav>
+
+<style>
+.hero{display:grid;gap:20px;margin:6px 0 28px}
+.hero .pic{aspect-ratio:4/3;border-radius:22px;background:var(--card);display:grid;place-items:center;overflow:hidden}
+.hero .pic img{width:100%;height:100%;object-fit:cover}
+.hero .pic svg{width:46%;height:auto}
+.hero .kicker{font-size:15px;font-weight:600;color:var(--sub)}
+.hero h2{font-size:34px;line-height:1.08;font-weight:700;margin-top:2px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.fact{background:var(--card);border-radius:16px;padding:12px 14px}
+.fact b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em}
+.fact span{font-size:13px;color:var(--sub)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:17px}
+.pill.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.pill.gray{background:var(--fill);color:var(--ink)}
+.pill.red{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.pill svg{width:18px;height:18px}
+@media(min-width:640px){.hero{grid-template-columns:1fr 1fr;align-items:center}}
+.sec{margin:30px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sec h3{font-size:22px;font-weight:700}
+.sec button{color:var(--blue);font-size:17px;min-height:44px}
+.group{background:var(--card);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;text-align:left;border-bottom:.5px solid var(--line);min-height:56px}
+.row:last-child{border-bottom:0}
+.row .main{flex:1}
+.row .t{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:14px;color:var(--sub);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .score{font-size:20px;font-weight:700;letter-spacing:-.03em}
+.thumb{width:44px;height:44px;border-radius:10px;background:var(--fill);flex:none;overflow:hidden;display:grid;place-items:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb svg{width:26px;height:26px;color:var(--sub)}
+.empty{background:var(--card);border-radius:16px;padding:28px 20px;text-align:center;color:var(--sub)}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+.empty .pill{margin-top:14px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--fill);color:var(--sub);white-space:nowrap}
+.badge.g{color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.badge.o{color:var(--orange);background:color-mix(in srgb,var(--orange) 14%,transparent)}
+.badge.r{color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent)}
+.meter{display:block;height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.note{font-size:13px;color:var(--sub);margin-top:10px}
+</style>
+
+<style>
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;gap:2px;margin:4px 0 16px;overflow-x:auto}
+.seg button{flex:1;min-height:36px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.bean{background:var(--card);border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.bean .ph{aspect-ratio:1;background:var(--fill);display:grid;place-items:center;overflow:hidden}
+.bean .ph img{width:100%;height:100%;object-fit:cover}
+.bean .ph svg{width:44%;color:var(--sub)}
+.bean .in{display:block;padding:12px 14px 14px}
+.bean .in>span{display:block}
+.bean .t{font-weight:700;font-size:16px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bean .s{font-size:13px;color:var(--sub);margin-top:2px}
+.bean .m{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;color:var(--sub);margin-top:8px}
+.addfab{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;width:56px;height:56px;border-radius:28px;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,113,227,.35)}
+.addfab svg{width:28px;height:28px}
+.cal{background:var(--card);border-radius:18px;padding:14px}
+.cal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal .hd b{font-size:20px}
+.cal .hd button{width:44px;height:44px;color:var(--blue);font-size:22px}
+.cal .wk,.cal .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.cal .wk span{font-size:12px;color:var(--sub);padding:4px 0}
+.cal .days button{min-height:46px;border-radius:12px;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.cal .days button.today b{color:var(--red)}
+.cal .days button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.cal .days button[aria-pressed=true] b{color:var(--card)}
+.cal .dots{display:flex;gap:3px;height:5px}
+.cal .dots i{width:5px;height:5px;border-radius:3px;background:var(--blue)}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi div{background:var(--card);border-radius:18px;padding:16px}
+.kpi b{display:block;font-size:30px;font-weight:700;letter-spacing:-.035em;line-height:1.15}
+.kpi span{font-size:14px;color:var(--sub)}
+.bars{background:var(--card);border-radius:18px;padding:8px 16px}
+.bar{padding:10px 0;border-bottom:.5px solid var(--line)}
+.bar:last-child{border-bottom:0}
+.bar .l{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.bar .l span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .l span:last-child{font-weight:700;flex:none}
+.bar .tr{height:8px;border-radius:4px;background:var(--fill);margin-top:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.bar .c{font-size:12px;color:var(--sub);margin-top:3px}
+</style>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{width:100%;max-width:640px;max-height:94vh;overflow-y:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:0 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:20px;max-height:88vh}}
+.phd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 0 10px;background:var(--bg)}
+.phd b{font-size:17px;font-weight:600;text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phd button{min-width:60px;min-height:44px;color:var(--blue);font-size:17px}
+.phd .done{font-weight:600}
+.lbl{font-size:13px;color:var(--sub);margin:18px 4px 6px;font-weight:500}
+.fg{background:var(--card);border-radius:14px;overflow:hidden}
+.f{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:50px;border-bottom:.5px solid var(--line)}
+.f:last-child{border-bottom:0}
+.f>span{flex:none;width:96px;font-size:16px}
+.f input,.f select,.f textarea{flex:1;border:0;background:transparent;font-size:16px;padding:13px 0;outline:none;text-align:right;width:100%}
+.f textarea{text-align:left;min-height:84px;resize:vertical}
+.f.col{flex-direction:column;align-items:stretch;gap:4px;padding:12px 16px}
+.f.col>span{width:auto;font-size:13px;color:var(--sub)}
+.f.col input,.f.col textarea{text-align:left;padding:4px 0}
+.f select{appearance:none;-webkit-appearance:none;color:var(--blue)}
+.f .seg{margin:6px 0;flex:1}
+.f small{color:var(--sub);flex:none}
+.photo{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px}
+.photo .thumb{width:84px;height:84px;border-radius:14px}
+.photo .acts{display:flex;flex-direction:column;gap:8px;flex:1}
+.photo .pill{min-height:40px;font-size:15px;padding:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;background:var(--fill);font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff}
+.reco{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;background:var(--card);border-radius:14px}
+.reco b{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.reco span{font-size:14px;color:var(--sub)}
+.scorebox{background:var(--card);border-radius:14px;padding:14px 16px}
+.scorebox .v{display:flex;align-items:center;justify-content:center;gap:24px}
+.scorebox .v b{font-size:44px;font-weight:700;letter-spacing:-.04em;min-width:110px;text-align:center}
+.scorebox .v button{width:48px;height:48px;border-radius:24px;background:var(--fill);font-size:26px;font-weight:500}
+.scorebox input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.calc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.erow{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:.5px solid var(--line);min-height:52px}
+.erow:last-child{border-bottom:0}
+.erow input:not([type]),.erow input[inputmode]{flex:1;border:0;background:var(--fill);border-radius:8px;padding:9px 10px;font-size:16px;width:100%}
+.erow.g input:nth-child(2),.erow.g input:nth-child(3){flex:0 0 64px;text-align:center}
+.mini{flex:none;width:36px;height:36px;border-radius:18px;background:var(--fill);font-size:17px;color:var(--ink)}
+.mini:disabled{opacity:.3}
+.mini.x{color:var(--red);font-size:22px}
+.mini.add{width:auto;padding:0 14px;color:var(--blue);font-weight:600;font-size:15px}
+.erow.ghd{min-height:34px;padding:8px 12px 0;border-bottom:0;font-size:12px;color:var(--sub)}
+.tog{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--sub);flex:none}
+.tog input{width:22px;height:22px;accent-color:var(--blue)}
+.steprow{display:grid;grid-template-columns:76px minmax(0,1fr) 76px 36px;gap:8px;align-items:center;padding:8px 12px;border-bottom:.5px solid var(--line)}
+.steprow input{border:0;background:var(--fill);border-radius:8px;padding:9px 8px;font-size:16px;width:100%}
+.steprow .x{color:var(--red);font-size:22px;height:44px}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--card);border-radius:14px;overflow:hidden}
+.dl dt,.dl dd{margin:0;padding:12px 16px;border-bottom:.5px solid var(--line);font-size:16px}
+.dl dt{color:var(--sub)}
+.dl dd{text-align:right;overflow-wrap:anywhere}
+.dl dt:nth-last-child(2),.dl dd:last-child{border-bottom:0}
+.dhero{border-radius:20px;overflow:hidden;background:var(--card);aspect-ratio:4/3;display:grid;place-items:center;margin-bottom:14px}
+.dhero img{width:100%;height:100%;object-fit:cover}
+.dhero svg{width:40%;color:var(--sub)}
+.dtitle{font-size:28px;font-weight:700;line-height:1.12}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.steps{background:var(--card);border-radius:14px;overflow:hidden}
+.steps div{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:12px 16px;border-bottom:.5px solid var(--line);font-size:16px}
+.steps div:last-child{border-bottom:0}
+.steps i{font-style:normal;color:var(--sub)}
+.steps em{font-style:normal;font-weight:600}
+</style>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+
+<style>
+.timer{position:fixed;inset:0;z-index:30;background:#000;color:#f5f5f7;display:flex;flex-direction:column;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 8px) 20px calc(20px + env(safe-area-inset-bottom))}
+.timer[hidden]{display:none}
+.timer .th{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px}
+.timer .th button{color:#2997ff;font-size:17px;min-height:44px;min-width:56px}
+.timer .th b{font-size:17px;font-weight:600;text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:8px 0}
+.clock{font-size:clamp(72px,24vw,128px);font-weight:200;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.tstep{font-size:26px;font-weight:700}
+.tpour{font-size:20px;color:#98989d}
+.tpour b{color:#f5f5f7;font-size:30px;letter-spacing:-.03em}
+.tprog{width:min(420px,100%);height:6px;border-radius:3px;background:#2c2c2e;overflow:hidden;margin-top:6px}
+.tprog i{display:block;height:100%;background:#30d158}
+.tnext{font-size:15px;color:#98989d;min-height:22px}
+.dose{display:flex;align-items:center;gap:14px;justify-content:center;background:#1c1c1e;border-radius:14px;padding:6px 10px;margin:4px auto 0;font-size:16px}
+.dose button{width:40px;height:40px;border-radius:20px;background:#2c2c2e;color:#f5f5f7;font-size:22px}
+.tbtns{display:flex;justify-content:space-between;align-items:center;max-width:420px;width:100%;margin:12px auto 0}
+.round{width:84px;height:84px;border-radius:42px;font-size:17px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 3px #000,0 0 0 5px currentColor}
+.round.go{background:#0a3a16;color:#30d158}
+.round.stop{background:#3a0b0b;color:#ff453a}
+.round.gray{background:#2c2c2e;color:#f5f5f7;box-shadow:0 0 0 3px #000,0 0 0 5px #2c2c2e}
+.tlist{max-width:420px;width:100%;margin:22px auto 0;border-top:.5px solid #2c2c2e}
+.tlist div{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:.5px solid #2c2c2e;color:#98989d;font-size:16px}
+.tlist div.on{color:#f5f5f7}
+.tlist div.on em{color:#30d158}
+.tlist em{font-style:normal}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:rgba(29,29,31,.94);color:#fff;padding:11px 18px;border-radius:999px;font-size:15px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.ask{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:20px}
+.ask[hidden]{display:none}
+.ask div{background:var(--card);border-radius:16px;max-width:300px;width:100%;text-align:center;overflow:hidden}
+.ask p{margin:0;padding:20px 18px;font-size:16px}
+.ask nav{display:grid;grid-template-columns:1fr 1fr;border-top:.5px solid var(--line)}
+.ask button{min-height:48px;color:var(--blue);font-size:17px}
+.ask button+button{border-left:.5px solid var(--line);font-weight:600;color:var(--red)}
+</style>
+<div class="timer" id="timer" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="ask" id="ask" hidden><div><p id="askq"></p><nav><button id="askno">취소</button><button id="askyes">확인</button></nav></div></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{if(!s)return null;const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const days=(a,b)=>{const x=pd(a),y=pd(b);return x&&y?Math.round((x-y)/864e5):null};
+const md=s=>{const d=pd(s);return d?(d.getMonth()+1)+'월 '+d.getDate()+'일':''};
+const won=n=>n==null||isNaN(n)?'–':'₩'+Math.round(n).toLocaleString('ko-KR');
+const r1=n=>Math.round(n*10)/10;
+const numOr=(v,d=null)=>{if(v===''||v==null)return d;const n=Number(String(v).replace(/,/g,''));return isNaN(n)?d:n};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'');
+const sec=s=>{if(s==null||s==='')return null;if(typeof s==='number')return s;const m=String(s).trim().match(/^(\d+):(\d{1,2})$/);if(m)return +m[1]*60+ +m[2];const n=Number(s);return isNaN(n)?null:n};
+const mmss=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
+const PH={};const pic=id=>id&&PH[id]?`<img src="${PH[id]}" alt="">`:BAG;
+const BAG='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18 10h28l4 10v32a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V20z"/><path d="M14 20h36M26 10l-2 10M38 10l2 10"/><ellipse cx="32" cy="38" rx="5" ry="7.5" transform="rotate(30 32 38)"/><path d="M29 44c2.8-2 3-7 6-9"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+
+let toastT;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)};
+const ask=(q,yes='삭제')=>new Promise(res=>{$('#askq').textContent=q;$('#askyes').textContent=yes;$('#ask').hidden=false;const done=v=>{$('#ask').hidden=true;$('#askno').onclick=$('#askyes').onclick=null;res(v)};$('#askno').onclick=()=>done(false);$('#askyes').onclick=()=>done(true)});
+
+/* ---------- state ---------- */
+const DEF={heavy:25,grinder:'C3',rest:7,peak:30,voice:true,lastBackup:''};
+const MENU_DEF={
+  tabs:[{id:'home',name:'오늘',show:true},{id:'beans',name:'원두',show:true},{id:'recipes',name:'레시피',show:true},{id:'brews',name:'기록',show:true},{id:'stats',name:'통계',show:true}],
+  grinders:[{id:'A2',name:'페모북 A2',ratio:1.65,bump:8},{id:'C3',name:'타임모어 C3',ratio:0.58,bump:3}],
+  process:['Washed','Natural','Honey','Anaerobic'],
+  roast:['Light','Medium-Light','Medium','Medium-Dark','Dark'],
+  countries:['Ethiopia','Colombia','Kenya','Panama','Guatemala','Costa Rica','Brazil','Indonesia'],
+  tastes:[]
+};
+const LISTS=[['process','가공 방식'],['roast','로스팅 포인트'],['countries','국가'],['tastes','자주 쓰는 맛 표현']];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const S={beans:[],recipes:[],brews:[],set:{...DEF},menu:clone(MENU_DEF),ok:{beans:0,recipes:0,brews:0},tab:'home',calM:null,calD:null,beanF:'마시는 중',brewV:'list'};
+
+
+const bean=id=>S.beans.find(b=>b.id===id);
+const recipe=id=>S.recipes.find(r=>r.id===id);
+const brewsOf=id=>S.brews.filter(x=>x.beanId===id);
+
+/* grinder conversion */
+const grs=()=>S.menu.grinders;
+const grd=id=>grs().find(g=>g.id===id);
+const grName=id=>id==='C40'?'코만단테':grd(id)?.name||id||'';
+const ratioOf=id=>id==='C40'?1:Number(grd(id)?.ratio)||1;
+const defG=()=>grd(S.set.grinder)?S.set.grinder:(grs()[0]?.id||'');
+const toC40=(g,c)=>c/ratioOf(g);
+const fromC40=(g,c)=>c*ratioOf(g);
+const recoClicks=(r,g,dose)=>{if(!r||r.grind==null||r.grind==='')return null;const base=(r.grinder===g)?Number(r.grind):Math.round(fromC40(g,toC40(r.grinder||'C40',Number(r.grind))));const heavy=dose!=null&&dose>=S.set.heavy;return base+(heavy?Number(grd(g)?.bump)||0:0)};
+const usedClicks=b=>b.clicks!=null&&b.clicks!==''?Number(b.clicks):recoClicks(recipe(b.recipeId),b.grinder,b.dose);
+
+/* bean stats */
+function stat(b){
+  const list=brewsOf(b.id);const used=list.reduce((a,x)=>a+(Number(x.dose)||0),0);
+  const g=Number(b.grams)||0;const rem=g?Math.max(0,g-used):null;
+  const avgDose=list.length?used/list.length:18;
+  const per100=g&&b.price?b.price/g*100:null;
+  const rd=b.roastDate?days(today(),b.roastDate):null;
+  let peak='';if(b.status!=='다 마심'&&rd!=null)peak=rd<S.set.rest?'휴지 중':rd<=S.set.peak?'맛있을 때':'빨리 드세요';
+  const sc=list.filter(x=>x.score!=null&&x.score!=='');
+  return{used,rem,pct:g?rem/g:null,per100,rd,peak,cups:rem!=null?Math.floor(rem/(avgDose||18)):null,n:list.length,avg:sc.length?sc.reduce((a,x)=>a+Number(x.score),0)/sc.length:null,best:sc.length?Math.max(...sc.map(x=>Number(x.score))):null};
+}
+const peakBadge=p=>p?`<span class="badge ${p==='맛있을 때'?'g':p==='휴지 중'?'o':'r'}">${esc(p)}</span>`:'';
+const cost=x=>{const b=bean(x.beanId);if(!b||!b.grams||!b.price||!x.dose)return null;return x.dose*b.price/b.grams};
+const ratio=x=>x.dose&&x.water?'1:'+r1(x.water/x.dose):'';
+const roastAt=x=>{const b=bean(x.beanId);return b&&b.roastDate&&x.date?days(x.date,b.roastDate):null};
+
+/* ---------- storage (localStorage, this phone only) ---------- */
+const LS='coffee-note',LSP='coffee-note-photo:';
+function snapshot(){return{v:1,beans:S.beans,recipes:S.recipes,brews:S.brews,settings:S.set,menu:S.menu}}
+function persist(){try{localStorage.setItem(LS,JSON.stringify(snapshot()));return true}catch(e){toast(/quota/i.test(e&&e.name||'')?'저장 공간이 가득 찼어요. 사진 몇 장을 지워 주세요':'저장하지 못했어요');return false}}
+async function save(col,obj){const o=clone(obj);const a=S[col];const i=a.findIndex(x=>x.id===o.id);const prev=i>=0?a[i]:null;if(i>=0)a[i]=o;else a.push(o);
+  if(!persist()){if(prev)a[i]=prev;else a.pop();return false}render();return true}
+async function del(col,id){const keep=S[col];S[col]=keep.filter(x=>x.id!==id);if(!persist()){S[col]=keep;return}render()}
+function saveSettings(o){S.set={...DEF,...o};persist()}
+function saveMenu(){persist();render()}
+const blobURL=b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>res(null);fr.readAsDataURL(b)});
+async function putPhoto(blob){const d=await blobURL(blob);if(!d)throw new Error('read');const id='p'+uid();try{localStorage.setItem(LSP+id,d)}catch(e){throw new Error('quota')}PH[id]=d;return id}
+function delPhoto(id){if(!id)return;try{localStorage.removeItem(LSP+id)}catch(e){}delete PH[id]}
+function usage(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LS))n+=(localStorage.getItem(k)||'').length*2}}catch(e){}return n}
+function boot(){
+  try{const raw=localStorage.getItem(LS);if(raw){const d=JSON.parse(raw);S.beans=d.beans||[];S.recipes=d.recipes||[];S.brews=d.brews||[];S.set={...DEF,...(d.settings||{})};if(d.menu)S.menu={...clone(MENU_DEF),...d.menu}}
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LSP))PH[k.slice(LSP.length)]=localStorage.getItem(k)}
+  }catch(e){toast('저장된 기록을 읽지 못했어요')}
+  S.ok.beans=S.ok.recipes=S.ok.brews=1;render();
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+
+/* ---------- render ---------- */
+const VIEWS=['home','beans','recipes','brews','stats'];
+const visTabs=()=>S.menu.tabs.filter(t=>t.show!==false&&VIEWS.includes(t.id));
+const tabName=id=>S.menu.tabs.find(t=>t.id===id)?.name||id;
+function setTab(t,push=true){const v=visTabs();S.tab=v.some(x=>x.id===t)?t:(v[0]?.id||'home');if(push&&location.hash!=='#'+S.tab)history.replaceState(null,'','#'+S.tab);render();window.scrollTo(0,0)}
+function render(){
+  if(!visTabs().some(x=>x.id===S.tab))S.tab=visTabs()[0]?.id||'home';
+  document.querySelectorAll('.tabs button').forEach(b=>{const i=S.menu.tabs.findIndex(t=>t.id===b.dataset.tab);const t=S.menu.tabs[i];b.hidden=!t||t.show===false;b.style.order=i;b.querySelector('.lb').textContent=t?t.name:'';b.setAttribute('aria-current',b.dataset.tab===S.tab?'page':'false')});
+  $('#ttl').textContent=tabName(S.tab);
+  const d=new Date();$('#topdate').textContent=S.tab==='home'?(d.getMonth()+1)+'월 '+d.getDate()+'일 '+'일월화수목금토'[d.getDay()]+'요일':'';
+  const v=$('#view');
+  if(!S.ok.beans){v.innerHTML='<div class="banner">불러오는 중…</div>';return}
+  const fns={home:vHome,beans:vBeans,recipes:vRecipes,brews:vBrews,stats:vStats};
+  v.innerHTML=fns[S.tab]();
+}
+const sorted=a=>[...a].sort((x,y)=>(y.date||'').localeCompare(x.date||'')||(y.createdAt||0)-(x.createdAt||0));
+function curBean(){const open=S.beans.filter(b=>b.status==='마시는 중');const last=sorted(S.brews).find(x=>open.some(b=>b.id===x.beanId));return last?bean(last.beanId):open[0]||null}
+function lastRecipe(){const l=sorted(S.brews).find(x=>recipe(x.recipeId));return l?recipe(l.recipeId):S.recipes[0]||null}
+
+function brewRow(x){const b=bean(x.beanId),r=recipe(x.recipeId),c=usedClicks(x);
+  return`<button class="row" data-act="editBrew" data-id="${esc(x.id)}"><span class="thumb">${pic(b&&b.photo)}</span><span class="main"><span class="t">${esc(x.note||b?.name||'기록')}</span><span class="s">${esc(md(x.date))} · ${esc(b?.name||'원두 없음')}${r?' · '+esc(r.name):''}${c!=null?' · '+esc(grName(x.grinder))+' '+esc(c)+'클릭':''}</span></span><span class="score num">${x.score!=null&&x.score!==''?esc(x.score):''}</span></button>`}
+
+function vHome(){
+  const b=curBean(),r=lastRecipe();
+  let h='';
+  if(b){const s=stat(b);
+    h+=`<section class="hero"><button class="pic" data-act="bean" data-id="${esc(b.id)}" aria-label="원두 보기">${pic(b&&b.photo)}</button><div><div class="kicker">지금 마시는 원두</div><h2>${esc(b.name)}</h2><div class="kicker" style="font-weight:500;margin-top:4px">${esc([b.roastery,b.country,b.process].filter(Boolean).join(' · '))} ${peakBadge(s.peak)}</div>
+    <div class="facts"><div class="fact"><b class="num">${s.rd!=null?esc(s.rd)+'일':'–'}</b><span>로스팅 후</span></div><div class="fact"><b class="num">${s.rem!=null?esc(Math.round(s.rem))+'g':'–'}</b><span>남은 양</span></div><div class="fact"><b class="num">${s.cups!=null?esc(s.cups)+'잔':'–'}</b><span>남은 잔 수</span></div></div>
+    <div class="cta">${r?`<button class="pill" data-act="timer" data-id="${esc(r.id)}">${PLAY}추출 시작</button>`:''}<button class="pill ${r?'ghost':''}" data-act="newBrew">기록하기</button></div>${r?`<div class="note">${esc(r.name)} · ${esc(grName(defG()))} ${esc(recoClicks(r,defG(),r.dose)??'–')}클릭</div>`:''}</div></section>`;
+  }else{
+    h+=`<div class="empty" style="margin-top:10px"><b>첫 원두를 등록해 보세요</b>봉투 사진을 찍으면 내용이 자동으로 채워져요.<br><button class="pill" data-act="newBean">${PLUS}원두 등록</button>${S.beans.length?'':'<br><button class="pill ghost" style="margin-top:10px" data-act="settings">노션에서 가져오기</button>'}</div>`;
+  }
+  const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  if(!standalone&&/iP(hone|ad|od)/.test(navigator.userAgent))h=`<div class="banner"><b style="color:var(--ink)">홈 화면에 추가해 주세요</b><br>아래 공유 버튼 → '홈 화면에 추가'를 누르고, 앞으로는 홈 화면 아이콘으로 여세요. 사파리에서 바로 쓰면 오래 안 열었을 때 기록이 지워질 수 있어요.</div>`+h;
+  const lb=S.set.lastBackup;if((S.brews.length||S.beans.length)&&(!lb||days(today(),lb)>=14))h=`<div class="banner"><b style="color:var(--ink)">${lb?esc(days(today(),lb))+'일 동안 백업하지 않았어요':'아직 백업한 적이 없어요'}</b><br>기록은 이 휴대폰에만 있어요. 백업 파일을 iCloud Drive에 저장해 두세요.<br><button class="pill" style="margin-top:10px;min-height:40px;font-size:15px" data-act="settings">백업하러 가기</button></div>`+h;
+  const rec=sorted(S.brews).slice(0,5);
+  h+=`<div class="sec"><h3>최근 기록</h3>${S.brews.length?'<button data-tab="brews">모두 보기</button>':''}</div>`;
+  h+=rec.length?`<div class="group">${rec.map(brewRow).join('')}</div>`:'<div class="empty">아직 기록이 없어요. 커피를 내리고 기록해 보세요.</div>';
+  const others=S.beans.filter(x=>x.status==='마시는 중'&&x!==b);
+  if(others.length)h+=`<div class="sec"><h3>함께 마시는 중</h3></div><div class="group">${others.map(x=>{const s=stat(x);return`<button class="row" data-act="bean" data-id="${esc(x.id)}"><span class="thumb">${pic(x&&x.photo)}</span><span class="main"><span class="t">${esc(x.name)}</span><span class="s">${esc(x.roastery||'')}${s.rem!=null?' · '+esc(Math.round(s.rem))+'g 남음':''}</span></span>${peakBadge(s.peak)}</button>`}).join('')}</div>`;
+  return h;
+}
+
+function vBeans(){
+  const F=['마시는 중','개봉 전','다 마심','전체'];
+  const list=S.beans.filter(b=>S.beanF==='전체'||(b.status||'개봉 전')===S.beanF).sort((a,b)=>(b.buyDate||'').localeCompare(a.buyDate||''));
+  let h=`<div class="seg" role="group" aria-label="원두 상태">${F.map(f=>`<button data-act="beanF" data-v="${f}" aria-pressed="${S.beanF===f}">${f}</button>`).join('')}</div>`;
+  h+=list.length?`<div class="grid">${list.map(b=>{const s=stat(b);return`<button class="bean" data-act="bean" data-id="${esc(b.id)}"><span class="ph">${pic(b&&b.photo)}</span><span class="in"><span class="t">${esc(b.name)}</span><span class="s">${esc(b.roastery||'')}</span>${s.pct!=null&&b.status!=='다 마심'?`<span class="meter"><i style="width:${Math.round(s.pct*100)}%"></i></span>`:''}<span class="m"><span class="num">${b.status==='다 마심'?(s.avg!=null?'평균 '+esc(r1(s.avg)):'다 마심'):s.rem!=null?esc(Math.round(s.rem))+'g':''}</span>${peakBadge(s.peak)}</span></span></button>`}).join('')}</div>`:`<div class="empty"><b>${S.beanF==='전체'?'원두가 없어요':esc(S.beanF)+' 원두가 없어요'}</b>오른쪽 아래 + 버튼으로 등록하세요.</div>`;
+  return h+`<button class="addfab" data-act="newBean" aria-label="원두 등록">${PLUS}</button>`;
+}
+
+function vRecipes(){
+  const list=[...S.recipes].map(r=>{const l=S.brews.filter(x=>x.recipeId===r.id&&x.score!=null&&x.score!=='');return{r,n:S.brews.filter(x=>x.recipeId===r.id).length,avg:l.length?l.reduce((a,x)=>a+Number(x.score),0)/l.length:null}}).sort((a,b)=>(b.avg??-1)-(a.avg??-1));
+  let h=list.length?`<div class="group">${list.map(({r,n,avg})=>`<button class="row" data-act="recipe" data-id="${esc(r.id)}"><span class="main"><span class="t">${esc(r.name)}</span><span class="s">${esc([r.dose?r.dose+'g':'',r.water?r.water+'g':'',r.temp?r.temp+'℃':'',r.time||''].filter(Boolean).join(' · '))}${grs().map(g=>' · '+esc(g.name)+' '+esc(recoClicks(r,g.id,r.dose)??'–')).join('')}</span></span><span style="text-align:right"><span class="score num" style="display:block">${avg!=null?esc(r1(avg)):''}</span><span class="s" style="font-size:12px;color:var(--sub)">${n?esc(n)+'번':''}</span></span></button>`).join('')}</div>`:'<div class="empty"><b>레시피가 없어요</b>자주 쓰는 레시피를 등록하면 타이머로 따라 내릴 수 있어요.</div>';
+  return h+`<button class="addfab" data-act="newRecipe" aria-label="레시피 등록">${PLUS}</button>`;
+}
+
+function vBrews(){
+  let h=`<div class="seg" role="group" aria-label="보기"><button data-act="brewV" data-v="list" aria-pressed="${S.brewV==='list'}">목록</button><button data-act="brewV" data-v="cal" aria-pressed="${S.brewV==='cal'}">캘린더</button></div>`;
+  const all=sorted(S.brews);
+  if(S.brewV==='cal'){
+    const now=new Date();const m=S.calM||{y:now.getFullYear(),m:now.getMonth()};S.calM=m;
+    const first=new Date(m.y,m.m,1),n=new Date(m.y,m.m+1,0).getDate();const by={};all.forEach(x=>{(by[x.date]=by[x.date]||[]).push(x)});
+    let cells='';for(let i=0;i<first.getDay();i++)cells+='<span></span>';
+    for(let d=1;d<=n;d++){const k=m.y+'-'+pad(m.m+1)+'-'+pad(d);const c=(by[k]||[]).length;cells+=`<button data-act="calD" data-v="${k}" aria-pressed="${S.calD===k}" class="${k===today()?'today':''}" aria-label="${d}일 ${c}잔"><b>${d}</b><span class="dots">${'<i></i>'.repeat(Math.min(c,3))}</span></button>`}
+    h+=`<div class="cal"><div class="hd"><button data-act="calMv" data-v="-1" aria-label="이전 달">‹</button><b>${m.y}년 ${m.m+1}월</b><button data-act="calMv" data-v="1" aria-label="다음 달">›</button></div><div class="wk">${'일월화수목금토'.split('').map(x=>`<span>${x}</span>`).join('')}</div><div class="days">${cells}</div></div>`;
+    const sel=S.calD?by[S.calD]||[]:all.filter(x=>(x.date||'').startsWith(m.y+'-'+pad(m.m+1)));
+    h+=`<div class="sec"><h3>${S.calD?esc(md(S.calD)):(m.m+1)+'월 기록'}</h3><span class="s" style="color:var(--sub)">${sel.length}잔</span></div>`+(sel.length?`<div class="group">${sel.map(brewRow).join('')}</div>`:'<div class="empty">이 날은 기록이 없어요.</div>');
+  }else{
+    if(!all.length)h+='<div class="empty"><b>기록이 없어요</b>커피를 내린 뒤 + 버튼을 눌러 기록하세요.</div>';
+    let cur='';all.forEach(x=>{const k=(x.date||'').slice(0,7);if(k!==cur){if(cur)h+='</div>';cur=k;const [y,mm]=k.split('-');h+=`<div class="sec"><h3>${k?esc(y)+'년 '+Number(mm)+'월':'날짜 없음'}</h3></div><div class="group">`}h+=brewRow(x)});if(cur)h+='</div>';
+  }
+  return h+`<button class="addfab" data-act="newBrew" aria-label="기록 추가">${PLUS}</button>`;
+}
+
+function bars(items,max,fmt){return`<div class="bars">${items.map(it=>`<div class="bar"><div class="l"><span>${esc(it.k)}</span><span class="num">${esc(fmt(it.v))}</span></div><div class="tr"><i style="width:${Math.max(4,Math.round(it.v/max*100))}%"></i></div><div class="c">${esc(it.n)}번 기록</div></div>`).join('')}</div>`}
+function vStats(){
+  const all=S.brews;if(!all.length)return'<div class="empty"><b>아직 통계가 없어요</b>기록이 쌓이면 레시피별, 분쇄도별 점수를 보여 드려요.</div>';
+  const ym=today().slice(0,7);const mon=all.filter(x=>(x.date||'').startsWith(ym));
+  const sc=all.filter(x=>x.score!=null&&x.score!=='');const avg=sc.length?sc.reduce((a,x)=>a+Number(x.score),0)/sc.length:null;
+  const spend=mon.reduce((a,x)=>a+(cost(x)||0),0);
+  let h=`<div class="kpi"><div><b class="num">${mon.length}잔</b><span>이번 달</span></div><div><b class="num">${avg!=null?esc(r1(avg)):'–'}</b><span>평균 점수</span></div><div><b class="num">${esc(won(spend))}</b><span>이번 달 원두값</span></div><div><b class="num">${all.length}잔</b><span>전체 기록</span></div></div>`;
+  const group=(keyf)=>{const g={};sc.forEach(x=>{const k=keyf(x);if(k==null||k==='')return;(g[k]=g[k]||[]).push(Number(x.score))});return Object.entries(g).map(([k,a])=>({k,v:a.reduce((s,y)=>s+y,0)/a.length,n:a.length}))};
+  const byR=group(x=>recipe(x.recipeId)?.name).sort((a,b)=>b.v-a.v);
+  const byB=group(x=>bean(x.beanId)?.name).sort((a,b)=>b.v-a.v).slice(0,8);
+  const byG=group(x=>{const c=usedClicks(x);return c==null?null:Math.round(toC40(x.grinder,c))}).sort((a,b)=>a.k-b.k).map(o=>({...o,k:'코만단테 '+o.k+'클릭'+grs().map(g=>' · '+g.name+' '+Math.round(o.k*ratioOf(g.id))).join('')}));
+  const mx=Math.max(100,...sc.map(x=>Number(x.score)));
+  if(byR.length)h+=`<div class="sec"><h3>레시피별 평균 점수</h3></div>`+bars(byR,mx,v=>r1(v));
+  if(byG.length)h+=`<div class="sec"><h3>분쇄도별 평균 점수</h3></div>`+bars(byG,mx,v=>r1(v))+'<div class="note">그라인더가 달라도 코만단테 기준으로 바꿔서 비교해요.</div>';
+  if(byB.length)h+=`<div class="sec"><h3>원두별 평균 점수</h3></div>`+bars(byB,mx,v=>r1(v));
+  return h;
+}
+
+/* ---------- sheets ---------- */
+let sheetKind=null,sheetId=null;
+function openSheet(html,kind,id){$('#panel').innerHTML=html;$('#sheet').hidden=false;sheetKind=kind;sheetId=id||null;document.body.style.overflow='hidden';$('#panel').scrollTop=0}
+function closeSheet(){$('#sheet').hidden=true;$('#panel').innerHTML='';sheetKind=sheetId=null;document.body.style.overflow=''}
+const hd=(title,right='저장')=>`<div class="phd"><button type="button" data-act="close">취소</button><b>${esc(title)}</b>${right?`<button type="submit" class="done">${esc(right)}</button>`:'<span style="min-width:60px"></span>'}</div>`;
+const fld=(label,name,val,type='text',extra='')=>`<label class="f"><span>${label}</span><input name="${name}" type="${type}" value="${esc(val??'')}" ${extra}></label>`;
+const segF=(name,opts,val)=>`<div class="seg" role="radiogroup">${opts.map(o=>`<button type="button" data-act="segPick" data-name="${name}" data-v="${esc(o[0])}" aria-pressed="${String(val)===String(o[0])}">${esc(o[1])}</button>`).join('')}</div><input type="hidden" name="${name}" value="${esc(val??'')}">`;
+const dl=(id,arr)=>`<datalist id="${id}">${[...new Set(arr.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
+
+/* bean detail */
+function beanDetail(id){const b=bean(id);if(!b)return;const s=stat(b);const L=sorted(brewsOf(id));
+  const rows=[['로스터리',b.roastery],['국가',b.country],['지역',b.region],['농장',b.farm],['생산자',b.producer],['품종',(b.variety||[]).join(', ')],['고도',b.altitude],['가공 방식',b.process],['로스팅 포인트',b.roastLevel],['로스팅 날짜',b.roastDate?b.roastDate+(s.rd!=null?` (${s.rd}일째)`:''):''],['구매 날짜',b.buyDate],['가격',b.price?won(b.price)+(b.grams?` / ${b.grams}g`:''):''],['100g당',s.per100?won(s.per100):''],['남은 양',s.rem!=null?`${Math.round(s.rem)}g · 약 ${s.cups}잔`:''],['평균 · 최고',s.avg!=null?`${r1(s.avg)} · ${s.best}`:''],['메모',b.memo]].filter(r=>r[1]);
+  openSheet(`<div class="phd"><button type="button" data-act="close">닫기</button><b></b><button type="button" class="done" data-act="editBean" data-id="${esc(id)}">편집</button></div>
+  <div class="dhero">${pic(b&&b.photo)}</div>
+  <div class="kicker" style="color:var(--sub);font-weight:600">${esc(b.status||'개봉 전')} ${peakBadge(s.peak)}</div><h2 class="dtitle">${esc(b.name)}</h2>
+  ${(b.notes||[]).length?`<div class="chips" style="padding:12px 0 0">${b.notes.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</div>`:''}
+  ${s.pct!=null&&b.status!=='다 마심'?`<div class="meter" style="height:8px;margin-top:16px"><i style="width:${Math.round(s.pct*100)}%"></i></div>`:''}
+  <div class="btns">${b.status==='개봉 전'?`<button class="pill" data-act="beanStatus" data-id="${esc(id)}" data-v="마시는 중">봉투 뜯었어요</button>`:''}${b.status==='마시는 중'?`<button class="pill gray" data-act="beanStatus" data-id="${esc(id)}" data-v="다 마심">다 마셨어요</button>`:''}${b.status==='다 마심'?`<button class="pill gray" data-act="beanStatus" data-id="${esc(id)}" data-v="마시는 중">다시 마시는 중으로</button>`:''}${/^https:\/\//.test(b.link||'')?`<a class="pill ghost" style="text-decoration:none" href="${esc(b.link)}" target="_blank" rel="noopener">구입처</a>`:''}</div>
+  <dl class="dl">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+  <div class="lbl">이 원두로 마신 기록 · ${L.length}잔</div>${L.length?`<div class="group">${L.map(brewRow).join('')}</div>`:'<div class="empty">아직 기록이 없어요.</div>'}`,'bean',id)}
+
+/* bean form */
+function beanForm(id,pre){const b=pre||bean(id)||{status:'개봉 전',type:'싱글 오리진',grams:250,roastLevel:S.menu.roast[0]||''};
+  const A=k=>S.beans.map(x=>x[k]);
+  openSheet(`<form id="frm" data-kind="bean" data-id="${esc(id||'')}">${hd(id?'원두 편집':'새 원두')}
+  <div class="photo"><span class="thumb" id="ph">${pic(b&&b.photo)}</span><input type="hidden" name="photo" value="${esc(b.photo||'')}"><div class="acts"><label class="pill gray" style="cursor:pointer">${b.photo?'사진 바꾸기':'사진 추가'}<input type="file" accept="image/*" hidden id="phin"></label><span class="note" id="phmsg" style="margin:0">봉투 사진을 찍거나 앨범에서 고르세요.</span></div></div>
+  <div class="lbl">필수 정보</div><div class="fg">${fld('원두명','name',b.name,'text','required placeholder="예: Colombia Servio Botina"')}
+  <div class="f"><span>구분</span>${segF('type',[['싱글 오리진','싱글'],['블렌드','블렌드']],b.type)}</div>
+  ${fld('로스터리','roastery',b.roastery,'text','list="dlR"')}${fld('국가','country',b.country,'text','list="dlC"')}${fld('가공 방식','process',b.process,'text','list="dlP"')}</div>
+  <div class="lbl">상태</div><div class="fg"><div class="f">${segF('status',[['개봉 전','개봉 전'],['마시는 중','마시는 중'],['다 마심','다 마심']],b.status)}</div></div>
+  <div class="lbl">상세 정보</div><div class="fg">${fld('지역','region',b.region)}${fld('농장','farm',b.farm)}${fld('생산자','producer',b.producer)}${fld('품종','variety',(b.variety||[]).join(', '),'text','placeholder="쉼표로 구분"')}${fld('고도','altitude',b.altitude,'text','placeholder="예: 1800-2000m"')}
+  <label class="f"><span>로스팅 포인트</span><select name="roastLevel">${[...new Set([...S.menu.roast,b.roastLevel].filter(Boolean))].map(o=>`<option ${b.roastLevel===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>
+  ${fld('로스팅 날짜','roastDate',b.roastDate,'date')}${fld('구매 날짜','buyDate',b.buyDate||today(),'date')}${fld('구입 g','grams',b.grams,'number','inputmode="decimal"')}${fld('구입 가격','price',b.price,'number','inputmode="numeric" placeholder="원"')}${fld('구매 링크','link',b.link,'url','placeholder="https://"')}</div>
+  <div class="lbl">로스터리 컵노트</div><div class="fg"><label class="f col"><span>쉼표로 구분해 적어요</span><input name="notes" value="${esc((b.notes||[]).join(', '))}" placeholder="Pomegranate, Lime zest"></label><label class="f col"><span>메모</span><textarea name="memo">${esc(b.memo||'')}</textarea></label></div>
+  ${id?`<div class="btns" style="justify-content:center"><button type="button" class="pill red" data-act="delBean" data-id="${esc(id)}">원두 삭제</button></div>`:''}
+  ${dl('dlR',A('roastery'))}${dl('dlC',[...S.menu.countries,...A('country')])}${dl('dlP',[...S.menu.process,...A('process')])}</form>`,'beanForm',id)}
+
+async function shrink(file,max,q=.86){try{const bm=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',q))}catch(e){return file}}
+async function onPhotos(files){const msg=$('#phmsg');if(!files.length)return;const f=$('#frm');
+  try{msg.textContent='사진 저장 중…';const small=await shrink(files[0],640,.72);const old=f.photo.value;const id=await putPhoto(small);if(old&&!S.beans.some(b=>b.photo===old))delPhoto(old);f.photo.value=id;$('#ph').innerHTML=pic(id);msg.textContent='사진을 넣었어요. 저장을 눌러야 반영돼요.'}catch(e){msg.textContent=e&&e.message==='quota'?'저장 공간이 가득 차서 사진을 넣지 못했어요.':'사진을 넣지 못했어요.'}}
+
+/* recipe */
+function recipeDetail(id){const r=recipe(id);if(!r)return;const st=(r.steps||[]).slice().sort((a,b)=>a.t-b.t);let cum=0;
+  const L=S.brews.filter(x=>x.recipeId===id&&x.score!=null&&x.score!=='');const avg=L.length?L.reduce((a,x)=>a+Number(x.score),0)/L.length:null;
+  openSheet(`<div class="phd"><button type="button" data-act="close">닫기</button><b></b><button type="button" class="done" data-act="editRecipe" data-id="${esc(id)}">편집</button></div>
+  <h2 class="dtitle">${esc(r.name)}</h2><div class="note" style="font-size:15px">${esc([(r.drink||[]).join('/'),r.dripper,r.roast&&r.roast.length?'권장 '+r.roast.join(', '):''].filter(Boolean).join(' · '))}</div>
+  <div class="btns"><button class="pill" data-act="timer" data-id="${esc(id)}">${PLAY}추출 시작</button>${/^https:\/\//.test(r.video||'')?`<a class="pill ghost" style="text-decoration:none" href="${esc(r.video)}" target="_blank" rel="noopener">영상 보기</a>`:''}</div>
+  <div class="kpi">${grs().map(g=>`<div><b class="num">${esc(recoClicks(r,g.id,r.dose)??'–')}</b><span>${esc(g.name)} 클릭 · 2인분 ${esc(recoClicks(r,g.id,S.set.heavy)??'–')}</span></div>`).join('')}</div>
+  <dl class="dl" style="margin-top:12px">${[['원두량',r.dose?r.dose+'g':''],['총 물량',r.water?r.water+'g'+(r.dose?` (1:${r1(r.water/r.dose)})`:''):''],['물 온도',r.temp?r.temp+'℃':''],['분쇄도',r.grind!=null&&r.grind!==''?`${grName(r.grinder||'C40')} ${r.grind}클릭`:''],['추출 시간',r.time],['필터',r.filter],['평균 점수',avg!=null?`${r1(avg)} (${L.length}번)`:'']].filter(x=>x[1]).map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
+  <div class="lbl">푸어링 단계</div>${st.length?`<div class="steps">${st.map(s=>{cum+=Number(s.add)||0;return`<div><i class="num">${esc(mmss(s.t))}</i><span>${esc(s.name)}</span><em class="num">${s.add?'+'+esc(s.add)+'g → '+esc(cum)+'g':''}</em></div>`}).join('')}</div>`:'<div class="empty">단계가 없어요. 편집에서 추가하세요.</div>'}`,'recipe',id)}
+
+const stepRow=(s={})=>`<div class="steprow"><input aria-label="시작 시간" placeholder="0:00" value="${esc(s.t!=null?mmss(s.t):'')}" inputmode="numeric"><input aria-label="단계 이름" placeholder="뜸들이기" value="${esc(s.name||'')}"><input aria-label="붓는 양 g" placeholder="+g" value="${esc(s.add??'')}" inputmode="decimal"><button type="button" class="x" data-act="rmStep" aria-label="단계 삭제">−</button></div>`;
+function recipeForm(id){const r=recipe(id)||{grinder:'C40',drink:['Hot'],roast:[],steps:[]};
+  openSheet(`<form id="frm" data-kind="recipe" data-id="${esc(id||'')}">${hd(id?'레시피 편집':'새 레시피')}
+  <div class="fg" style="margin-top:4px">${fld('레시피명','name',r.name,'text','required placeholder="예: 정인성 4664 국룰"')}</div>
+  <div class="lbl">분쇄도 · 레시피에 적힌 그라인더 기준</div><div class="fg"><div class="f">${segF('grinder',[['C40','코만단테'],...grs().map(g=>[g.id,g.name])],r.grinder||'C40')}</div>${fld('클릭','grind',r.grind,'number','inputmode="decimal"')}</div>
+  <div class="lbl">기본값</div><div class="fg">${fld('원두량 g','dose',r.dose,'number','inputmode="decimal"')}${fld('총 물량 g','water',r.water,'number','inputmode="decimal"')}${fld('물 온도 ℃','temp',r.temp,'number','inputmode="decimal"')}${fld('추출 시간','time',r.time,'text','placeholder="3:10"')}</div>
+  <div class="lbl">푸어링 단계 · 시작 시간, 이름, 붓는 양</div><div class="fg" id="steps">${(r.steps||[]).slice().sort((a,b)=>a.t-b.t).map(stepRow).join('')||stepRow()}</div><div class="btns"><button type="button" class="pill gray" data-act="addStep">${PLUS}단계 추가</button></div>
+  <div class="lbl">그 밖의 정보</div><div class="fg">${fld('음료 타입','drink',(r.drink||[]).join(', '),'text','placeholder="Hot, Iced"')}${fld('드리퍼','dripper',r.dripper)}${fld('필터','filter',r.filter)}${fld('권장 로스팅','roast',(r.roast||[]).join(', '),'text','placeholder="Light, Medium"')}${fld('영상','video',r.video,'url','placeholder="https://youtube.com/…"')}</div>
+  ${id?`<div class="btns" style="justify-content:center"><button type="button" class="pill red" data-act="delRecipe" data-id="${esc(id)}">레시피 삭제</button></div>`:''}</form>`,'recipeForm',id)}
+
+/* brew form */
+function brewForm(id,pre){const ex=S.brews.find(x=>x.id===id);const r0=lastRecipe();const b0=curBean();
+  const x=ex||{date:today(),beanId:b0?.id||'',recipeId:r0?.id||'',grinder:defG(),dose:r0?.dose??18,water:r0?.water??'',temp:r0?.temp??'',score:sorted(S.brews)[0]?.score??85,tastes:[],...(pre||{})};
+  const bs=[...S.beans].sort((a,b)=>(a.status==='마시는 중'?0:a.status==='개봉 전'?1:2)-(b.status==='마시는 중'?0:b.status==='개봉 전'?1:2));
+  openSheet(`<form id="frm" data-kind="brew" data-id="${esc(id||'')}">${hd(id?'기록 편집':'새 기록')}
+  <div class="fg" style="margin-top:4px">${fld('날짜','date',x.date,'date')}
+  <label class="f"><span>원두</span><select name="beanId"><option value="">선택 안 함</option>${bs.map(b=>`<option value="${esc(b.id)}" ${b.id===x.beanId?'selected':''}>${esc(b.name)}${b.status==='다 마심'?' (다 마심)':''}</option>`).join('')}</select></label>
+  <label class="f"><span>레시피</span><select name="recipeId"><option value="">선택 안 함</option>${S.recipes.map(r=>`<option value="${esc(r.id)}" ${r.id===x.recipeId?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>
+  <div class="f"><span>그라인더</span>${segF('grinder',grs().map(g=>[g.id,g.name]),x.grinder||defG())}</div>
+  ${fld('원두량 g','dose',x.dose,'number','inputmode="decimal"')}</div>
+  <div class="lbl">분쇄도</div><div class="reco"><div><span>추천 클릭</span><br><b class="num" id="rc">–</b></div><div style="text-align:right;flex:1"><span id="rcw"></span></div></div>
+  <div class="fg" style="margin-top:8px">${fld('실제 클릭','clicks',x.clicks,'number','inputmode="decimal" id="clk"')}</div><div class="note">추천대로 갈았다면 비워 두세요.</div>
+  <div class="lbl">물</div><div class="fg">${fld('물 온도 ℃','temp',x.temp,'number','inputmode="decimal"')}${fld('총 물량 g','water',x.water,'number','inputmode="decimal"')}</div>
+  <div class="lbl">점수</div><div class="scorebox"><div class="v"><button type="button" data-act="sc" data-v="-0.5" aria-label="0.5점 내리기">−</button><b class="num" id="scv">${esc(x.score)}</b><button type="button" data-act="sc" data-v="0.5" aria-label="0.5점 올리기">+</button></div><input type="range" name="score" min="0" max="100" step="0.5" value="${esc(x.score)}" aria-label="점수"></div>
+  <div class="lbl">느낀 맛</div><div class="fg"><div class="chips" id="tchips"></div><label class="f"><span>맛 추가</span><input id="tadd" placeholder="입력 후 Enter" enterkeyhint="done"></label></div><input type="hidden" name="tastes" value="${esc(JSON.stringify(x.tastes||[]))}">
+  <div class="lbl">한줄평 · 메모</div><div class="fg"><label class="f col"><span>한줄평</span><input name="note" value="${esc(x.note||'')}" placeholder="예: 라임이 먼저, 식으면서 석류 단맛"></label><label class="f col"><span>메모</span><textarea name="memo">${esc(x.memo||'')}</textarea></label></div>
+  <div class="calc" id="calc"></div>
+  ${id?`<div class="btns" style="justify-content:center"><button type="button" class="pill red" data-act="delBrew" data-id="${esc(id)}">기록 삭제</button></div>`:''}</form>`,'brewForm',id);
+  brewLive();tChips();}
+function brewLive(){const f=$('#frm');if(!f||f.dataset.kind!=='brew')return;const r=recipe(f.recipeId.value),g=f.grinder.value,dose=numOr(f.dose.value);
+  const rc=recoClicks(r,g,dose);$('#rc').textContent=rc??'–';$('#clk').placeholder=rc!=null?String(rc):'';
+  $('#rcw').textContent=r?`${r.name}${r.grind!=null&&r.grind!==''?` · ${grName(r.grinder||'C40')} ${r.grind}클릭 기준`:''}${dose!=null&&dose>=S.set.heavy?` · ${S.set.heavy}g 이상 보정`:''}`:'레시피를 고르면 추천해 드려요';
+  const x={beanId:f.beanId.value,date:f.date.value,dose,water:numOr(f.water.value)};const ra=roastAt(x),c=cost(x),rt=ratio(x);
+  $('#calc').innerHTML=[ra!=null?`<span class="badge">로스팅 ${esc(ra)}일째</span>`:'',rt?`<span class="badge">${esc(rt)}</span>`:'',c?`<span class="badge">한 잔 ${esc(won(c))}</span>`:''].join('');
+  $('#scv').textContent=f.score.value;}
+function tChips(){const f=$('#frm');if(!f)return;let sel=[];try{sel=JSON.parse(f.tastes.value)}catch(e){}
+  const b=bean(f.beanId.value);const freq={};S.brews.forEach(x=>(x.tastes||[]).forEach(t=>freq[t]=(freq[t]||0)+1));
+  const pool=[...new Set([...sel,...(b?.notes||[]),...S.menu.tastes,...Object.keys(freq).sort((a,c)=>freq[c]-freq[a]).slice(0,10)])];
+  $('#tchips').innerHTML=pool.length?pool.map(t=>`<button type="button" class="chip" data-act="taste" data-v="${esc(t)}" aria-pressed="${sel.includes(t)}">${esc(t)}</button>`).join(''):'<span class="note" style="margin:0">원두 컵노트가 여기 나와요.</span>'}
+
+/* settings */
+function settingsForm(){const s=S.set,m=S.menu;const kb=Math.round(usage()/1024);
+  const upDown=(kind,i,n)=>`<button type="button" class="mini" data-act="mv" data-k="${kind}" data-i="${i}" data-v="-1" aria-label="위로" ${i===0?'disabled':''}>↑</button><button type="button" class="mini" data-act="mv" data-k="${kind}" data-i="${i}" data-v="1" aria-label="아래로" ${i===n-1?'disabled':''}>↓</button>`;
+  openSheet(`<form id="frm" data-kind="settings"><div class="phd"><span style="min-width:60px"></span><b>설정</b><button type="button" class="done" data-act="close">완료</button></div>
+  <div class="note" style="margin:0 4px">바꾼 내용은 바로 저장돼요.</div>
+  <div class="lbl">탭 메뉴 · 이름, 순서, 보이기</div><div class="fg">${m.tabs.map((t,i)=>`<div class="erow"><input data-me="tab" data-i="${i}" value="${esc(t.name)}" aria-label="탭 이름"><label class="tog"><input type="checkbox" data-me="tabshow" data-i="${i}" ${t.show!==false?'checked':''}><span>보이기</span></label>${upDown('tabs',i,m.tabs.length)}</div>`).join('')}</div>
+  <div class="lbl">그라인더 · 코만단테 1클릭당 클릭 수, 2인분일 때 더 굵게</div><div class="fg"><div class="erow ghd"><span style="flex:1">이름</span><span style="width:64px;text-align:center">배율</span><span style="width:64px;text-align:center">2인분+</span><span style="width:36px"></span></div>${m.grinders.map((g,i)=>`<div class="erow g"><input data-me="gname" data-i="${i}" value="${esc(g.name)}" aria-label="그라인더 이름"><input data-me="gratio" data-i="${i}" value="${esc(g.ratio)}" inputmode="decimal" aria-label="배율"><input data-me="gbump" data-i="${i}" value="${esc(g.bump)}" inputmode="numeric" aria-label="2인분 보정"><button type="button" class="mini x" data-act="rmItem" data-k="grinders" data-i="${i}" aria-label="삭제">×</button></div>`).join('')}<div class="erow"><button type="button" class="pill gray" style="min-height:40px;font-size:15px" data-act="addGrinder">${PLUS}그라인더 추가</button></div></div>
+  <div class="note" style="margin:6px 4px 0">예: 코만단테 26클릭이면 ${m.grinders.map(g=>esc(g.name)+' '+Math.round(26*(Number(g.ratio)||1))+'클릭').join(', ')||'–'}</div>
+  <div class="lbl">추출 기본값</div><div class="fg">${fld('2인분 기준 g','heavy',s.heavy,'number','inputmode="decimal"')}<div class="f"><span>기본 그라인더</span>${segF('grinder',m.grinders.map(g=>[g.id,g.name]),defG())}</div><div class="f"><span>음성 안내</span>${segF('voice',[['true','켜기'],['false','끄기']],String(s.voice!==false))}</div></div>
+  <div class="lbl">맛 시기 · 로스팅 후 날짜</div><div class="fg">${fld('휴지 기간 (일)','rest',s.rest,'number','inputmode="numeric"')}${fld('맛있을 때 끝 (일)','peak',s.peak,'number','inputmode="numeric"')}</div>
+  ${LISTS.map(([k,label])=>`<div class="lbl">${esc(label)} 목록</div><div class="fg">${(m[k]||[]).map((it,i,a)=>`<div class="erow"><input data-me="li" data-k="${k}" data-i="${i}" value="${esc(it)}" aria-label="${esc(label)}">${upDown(k,i,a.length)}<button type="button" class="mini x" data-act="rmItem" data-k="${k}" data-i="${i}" aria-label="삭제">×</button></div>`).join('')}<div class="erow"><input id="add-${k}" placeholder="새 항목" enterkeyhint="done"><button type="button" class="mini add" data-act="addItem" data-k="${k}">추가</button></div></div>`).join('')}
+  <div class="lbl">백업과 복원</div><div class="fg"><div class="f col"><span>${s.lastBackup?'마지막 백업 '+esc(md(s.lastBackup)):'아직 백업한 적이 없어요'} · 사용 중 약 ${kb>=1024?(kb/1024).toFixed(1)+'MB':kb+'KB'} / 약 5MB. 백업 파일을 파일 앱의 iCloud Drive에 저장해 두면 휴대폰을 바꿔도 이어 쓸 수 있어요.</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0"><button type="button" class="pill" data-act="exportMake" id="expbtn">백업 파일 만들기</button><label class="pill gray" style="cursor:pointer">백업 불러오기<input type="file" accept=".json,application/json" hidden id="jsonin"></label></div><span id="expmsg" class="note" style="margin:0"></span></div></div>
+  <div class="lbl">노션에서 가져오기</div><div class="fg"><div class="f col"><span>노션의 원두, 레시피, 마신 기록 표를 각각 CSV로 내보낸 뒤 한꺼번에 골라 주세요. 같은 이름은 덮어써요.</span><label class="pill gray" style="cursor:pointer;margin:6px 0">CSV 파일 고르기<input type="file" accept=".csv,text/csv" multiple hidden id="csvin"></label><span id="impmsg" class="note" style="margin:0"></span></div></div>
+  <div class="lbl">Claude 앱에서 옮겨 오기</div><div class="fg"><label class="f col"><span>Claude 커피 노트 설정의 '모든 데이터 복사'로 복사한 내용을 붙여 넣으세요. 사진은 옮겨지지 않아요.</span><textarea id="pastein" placeholder="여기에 붙여넣기"></textarea></label><div class="f col"><button type="button" class="pill gray" data-act="pasteImport" style="margin:4px 0">붙여넣은 내용 가져오기</button></div></div>
+  <div class="lbl">초기화</div><div class="fg"><div class="f col"><span>메뉴 초기화는 탭 이름, 그라인더, 목록만 처음대로 돌려요. 기록은 그대로예요.</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0"><button type="button" class="pill gray" data-act="resetMenu">메뉴 초기화</button><button type="button" class="pill red" data-act="resetAll">모든 기록 삭제</button></div></div></div>
+  <div class="note" style="text-align:center;margin:20px 0">인터넷 없이도 쓸 수 있어요. 기록은 이 휴대폰에만 저장돼요.</div></form>`,'settings')}
+function settingsLive(t){const m=S.menu,i=Number(t.dataset.i);const me=t.dataset.me;
+  if(me==='tab'){const v=t.value.trim();if(v){m.tabs[i].name=v;saveMenu()}return true}
+  if(me==='tabshow'){if(!t.checked&&visTabs().length<=1){t.checked=true;toast('탭은 하나 이상 보여야 해요');return true}m.tabs[i].show=t.checked;saveMenu();return true}
+  if(me==='gname'){const v=t.value.trim();if(v){m.grinders[i].name=v;saveMenu()}return true}
+  if(me==='gratio'){const v=numOr(t.value);if(v&&v>0){m.grinders[i].ratio=v;saveMenu()}else toast('배율은 0보다 큰 숫자로 적어 주세요');return true}
+  if(me==='gbump'){m.grinders[i].bump=numOr(t.value,0);saveMenu();return true}
+  if(me==='li'){const v=t.value.trim();if(v){m[t.dataset.k][i]=v;saveMenu()}return true}
+  const f=t.form;if(!f||f.dataset.kind!=='settings')return false;
+  const v=n=>f.elements[n]?.value?.trim()??'';
+  saveSettings({...S.set,heavy:numOr(v('heavy'),DEF.heavy),grinder:v('grinder')||defG(),rest:numOr(v('rest'),DEF.rest),peak:numOr(v('peak'),DEF.peak),voice:v('voice')!=='false'});render();return true}
+function reopenSettings(){const y=$('#panel').scrollTop;settingsForm();$('#panel').scrollTop=y}
+function addListItem(k){const inp=$('#add-'+k);const v=inp?.value.trim();if(!v){toast('추가할 내용을 적어 주세요');return}const a=S.menu[k]||(S.menu[k]=[]);if(a.includes(v)){toast('이미 있어요');return}a.push(v);saveMenu();reopenSettings()}
+
+/* ---------- save handlers ---------- */
+const list=v=>String(v||'').split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+async function submitForm(f){const k=f.dataset.kind,id=f.dataset.id||uid(),v=n=>f.elements[n]?.value?.trim()??'';
+  if(k==='bean'){const old=bean(id)||{};const o={...old,id,name:v('name'),photo:v('photo'),type:v('type'),roastery:v('roastery'),country:v('country'),region:v('region'),farm:v('farm'),producer:v('producer'),variety:list(v('variety')),altitude:v('altitude'),process:v('process'),roastLevel:v('roastLevel'),roastDate:v('roastDate'),buyDate:v('buyDate'),grams:numOr(v('grams')),price:numOr(v('price')),link:v('link'),notes:list(v('notes')),status:v('status')||'개봉 전',memo:v('memo'),updatedAt:Date.now()};
+    if(!o.name){toast('원두명을 적어 주세요');return}if(await save('beans',o)){closeSheet();toast('원두를 저장했어요')}}
+  if(k==='recipe'){const steps=[...f.querySelectorAll('.steprow')].map(r=>{const i=r.querySelectorAll('input');return{t:sec(i[0].value)??0,name:i[1].value.trim(),add:numOr(i[2].value,0)}}).filter(s=>s.name||s.add).sort((a,b)=>a.t-b.t);
+    const o={...(recipe(id)||{}),id,name:v('name'),grinder:v('grinder')||'C40',grind:numOr(v('grind')),dose:numOr(v('dose')),water:numOr(v('water')),temp:numOr(v('temp')),time:v('time'),steps,drink:list(v('drink')),dripper:v('dripper'),filter:v('filter'),roast:list(v('roast')),video:v('video'),updatedAt:Date.now()};
+    if(!o.name){toast('레시피명을 적어 주세요');return}if(await save('recipes',o)){closeSheet();toast('레시피를 저장했어요')}}
+  if(k==='brew'){let t=[];try{t=JSON.parse(f.tastes.value)}catch(e){}const old=S.brews.find(x=>x.id===id)||{};
+    const o={...old,id,date:v('date')||today(),beanId:v('beanId'),recipeId:v('recipeId'),grinder:v('grinder'),dose:numOr(v('dose')),clicks:numOr(v('clicks')),temp:numOr(v('temp')),water:numOr(v('water')),score:numOr(v('score')),tastes:t,note:v('note'),memo:v('memo'),createdAt:old.createdAt||Date.now()};
+    if(await save('brews',o)){closeSheet();toast('기록했어요');const b=bean(o.beanId);if(b&&b.status==='개봉 전')save('beans',{...b,status:'마시는 중'})}}
+}
+
+/* ---------- notion import ---------- */
+function parseCSV(t){t=t.replace(/^\uFEFF/,'');const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}
+  const h=(rows.shift()||[]).map(x=>x.replace(/^\uFEFF/,'').trim());return rows.filter(r=>r.some(c=>c.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])))}
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function dateL(s){if(!s)return'';let m=s.match(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);m=s.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);m=s.match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/);if(m&&MON[m[1].toLowerCase()])return m[3]+'-'+pad(MON[m[1].toLowerCase()])+'-'+pad(m[2]);m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return m[3]+'-'+pad(m[1])+'-'+pad(m[2]);return''}
+const numL=s=>{const m=String(s||'').replace(/,/g,'').match(/-?\d+(\.\d+)?/);return m?Number(m[0]):null};
+function relL(s){if(!s)return'';let x=s.split(/,\s*(?![^()]*\))/)[0].trim();x=x.replace(/\s*\((https?:|[^)]*\.md)[^)]*\)\s*$/,'').trim();if(/\.md$/i.test(x)||x.includes('/')){x=decodeURIComponent(x.split('/').pop()).replace(/\.md$/i,'')}return x.replace(/\s+[0-9a-f]{32}$/i,'').trim()}
+const pick=(o,...ks)=>{for(const k of ks){const hit=Object.keys(o).find(h=>h.replace(/\s/g,'')===k.replace(/\s/g,''));if(hit&&o[hit]!=='')return o[hit]}return''};
+const grL=s=>{if(!s)return'';if(/코만|comandante|c40/i.test(s))return'C40';const g=grs().find(g=>s.includes(g.id)||s.includes(g.name)||g.name.includes(s));return g?g.id:''};
+async function importCSV(files){const msg=$('#impmsg');const sets={b:[],r:[],x:[]};
+  for(const file of files){const rows=parseCSV(await file.text());if(!rows.length)continue;const ks=Object.keys(rows[0]).join('|');
+    if(/원두명/.test(ks))sets.b.push(...rows);else if(/레시피명/.test(ks))sets.r.push(...rows);else if(/한줄평|점수/.test(ks))sets.x.push(...rows)}
+  const total=sets.b.length+sets.r.length+sets.x.length;if(!total){msg.textContent='원두명, 레시피명, 한줄평 칸이 있는 CSV를 찾지 못했어요.';return}
+  if(!await ask(`원두 ${sets.b.length}개, 레시피 ${sets.r.length}개, 기록 ${sets.x.length}개를 가져올까요?`,'가져오기'))return;
+  let done=0;const tick=()=>{msg.textContent=`가져오는 중… ${++done}/${total}`};
+  const nameMap={b:{},r:{}};S.beans.forEach(b=>nameMap.b[b.name]=b);S.recipes.forEach(r=>nameMap.r[r.name]=r);
+  for(const o of sets.b){const name=pick(o,'원두명','이름','Name');if(!name){tick();continue}const old=nameMap.b[name]||{};const st=pick(o,'상태');
+    const b={...old,id:old.id||uid(),name,type:pick(o,'구분')||old.type||'싱글 오리진',roastery:pick(o,'로스터리'),country:pick(o,'국가'),region:pick(o,'지역'),farm:pick(o,'농장'),producer:pick(o,'생산자'),variety:list(pick(o,'품종')),altitude:pick(o,'고도'),process:pick(o,'가공 방식','가공방식'),roastLevel:pick(o,'로스팅 포인트')||old.roastLevel||'',roastDate:dateL(pick(o,'로스팅 날짜')),buyDate:dateL(pick(o,'구매 날짜')),grams:numL(pick(o,'구입 g','구입g')),price:numL(pick(o,'구입 가격','구입가격')),link:pick(o,'구매 링크'),notes:list(pick(o,'컵노트')),status:/다\s*마/.test(st)?'다 마심':/마시는|진행/.test(st)?'마시는 중':'개봉 전',photo:old.photo||'',updatedAt:Date.now()};
+    await save('beans',b);nameMap.b[name]=b;tick()}
+  for(const o of sets.r){const name=pick(o,'레시피명','이름','Name');if(!name){tick();continue}const old=nameMap.r[name]||{};
+    const r={...old,id:old.id||uid(),name,grinder:grL(pick(o,'그라인더'))||'C40',grind:numL(pick(o,'분쇄도')),dose:numL(pick(o,'원두량')),water:numL(pick(o,'총 물량','총물량')),temp:numL(pick(o,'물 온도','물온도')),time:pick(o,'추출 시간'),drink:list(pick(o,'음료 타입')),dripper:pick(o,'드리퍼'),filter:pick(o,'필터'),roast:list(pick(o,'권장 로스팅')),video:pick(o,'영상'),steps:old.steps||[],updatedAt:Date.now()};
+    await save('recipes',r);nameMap.r[name]=r;tick()}
+  const seen=new Set(S.brews.map(x=>x.date+'|'+x.beanId+'|'+(x.note||'')));
+  for(const o of sets.x){const b=nameMap.b[relL(pick(o,'원두'))],r=nameMap.r[relL(pick(o,'레시피'))];const date=dateL(pick(o,'날짜'))||today();const note=pick(o,'한줄평','이름','Name');
+    const key=date+'|'+(b?.id||'')+'|'+note;if(seen.has(key)){tick();continue}seen.add(key);
+    const x={id:uid(),date,beanId:b?.id||'',recipeId:r?.id||'',grinder:(grL(pick(o,'그라인더'))==='C40'?'':grL(pick(o,'그라인더')))||defG(),dose:numL(pick(o,'원두량')),clicks:numL(pick(o,'분쇄도')),temp:numL(pick(o,'물 온도')),water:numL(pick(o,'총 물량')),score:numL(pick(o,'점수')),tastes:list(pick(o,'느낀 맛')),note,memo:pick(o,'메모'),createdAt:Date.now()+done};
+    await save('brews',x);tick()}
+  msg.textContent=`다 가져왔어요. 레시피의 푸어링 단계와 원두 사진은 CSV에 없어서 따로 넣어 주세요.`;toast('가져오기를 마쳤어요')}
+
+/* ---------- backup ---------- */
+let backupFile=null;
+function makeBackup(){const msg=$('#expmsg'),btn=$('#expbtn');
+  const photos={};S.beans.forEach(b=>{if(b.photo&&PH[b.photo])photos[b.photo]=PH[b.photo]});
+  const data={app:'coffee-note',version:1,exportedAt:new Date().toISOString(),...snapshot(),photos};
+  backupFile=new File([JSON.stringify(data)],`커피노트-백업-${today()}.json`,{type:'application/json'});
+  msg.textContent=`원두 ${S.beans.length}개, 레시피 ${S.recipes.length}개, 기록 ${S.brews.length}개, 사진 ${Object.keys(photos).length}장, 메뉴 구성 포함 (${Math.max(1,Math.round(backupFile.size/1024))}KB)`;
+  btn.textContent='파일로 저장하기';btn.dataset.act='exportShare'}
+async function shareBackup(){if(!backupFile)return;let ok=false;
+  try{if(navigator.canShare&&navigator.canShare({files:[backupFile]})){await navigator.share({files:[backupFile],title:'커피 노트 백업'});ok=true}}catch(e){if(e&&e.name==='AbortError'){toast('저장을 취소했어요');return}}
+  if(!ok){try{const a=document.createElement('a');a.href=URL.createObjectURL(backupFile);a.download=backupFile.name;document.body.appendChild(a);a.click();a.remove();ok=true}catch(e){}}
+  if(ok){saveSettings({...S.set,lastBackup:today()});toast('백업했어요. 파일 앱에 저장됐는지 확인해 주세요');closeSheet();render()}else toast('파일을 저장하지 못했어요')}
+async function importJSON(text,fromClaude){let d;try{d=JSON.parse(text)}catch(e){toast('백업 파일을 읽지 못했어요');return}
+  if(!d||!Array.isArray(d.beans)||!Array.isArray(d.recipes)||!Array.isArray(d.brews)){toast('커피 노트 백업 파일이 아니에요');return}
+  if(!await ask(`원두 ${d.beans.length}개, 레시피 ${d.recipes.length}개, 기록 ${d.brews.length}개${d.menu?'와 메뉴 구성':''}을 가져올까요? 같은 항목은 백업 내용으로 바뀌어요.`,'가져오기'))return;
+  const before=snapshot(),beforePH={...PH};const okId=v=>typeof v==='string'&&v.length<100;
+  try{
+    const photos=d.photos&&typeof d.photos==='object'?d.photos:{};
+    for(const [id,url] of Object.entries(photos)){if(okId(id)&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(String(url))){localStorage.setItem(LSP+id,url);PH[id]=url}}
+    for(const col of ['beans','recipes','brews'])for(const o of d[col]){if(!o||!okId(o.id))continue;const c=clone(o);if(col==='beans'&&c.photo&&!PH[c.photo])c.photo='';const a=S[col];const i=a.findIndex(x=>x.id===c.id);if(i>=0)a[i]=c;else a.push(c)}
+    if(d.menu&&typeof d.menu==='object'){const nm={...clone(MENU_DEF)};for(const k of Object.keys(MENU_DEF))if(Array.isArray(d.menu[k]))nm[k]=clone(d.menu[k]);S.menu=nm}
+    const ds=d.settings&&typeof d.settings==='object'?d.settings:null;
+    if(ds){if(ds.rA2!=null||ds.rC3!=null){const g=S.menu.grinders;const A=g.find(x=>x.id==='A2'),C=g.find(x=>x.id==='C3');if(A&&ds.rA2!=null){A.ratio=ds.rA2;if(ds.bumpA2!=null)A.bump=ds.bumpA2}if(C&&ds.rC3!=null){C.ratio=ds.rC3;if(ds.bumpC3!=null)C.bump=ds.bumpC3}}
+      const st={...S.set};for(const k of Object.keys(DEF))if(ds[k]!=null&&k!=='lastBackup')st[k]=ds[k];S.set={...DEF,...st}}
+    if(!persist())throw new Error('quota');
+    closeSheet();render();toast(fromClaude?'Claude 앱의 기록을 옮겨 왔어요':'백업을 불러왔어요')
+  }catch(e){S.beans=before.beans;S.recipes=before.recipes;S.brews=before.brews;S.set=before.settings;S.menu=before.menu;Object.keys(PH).forEach(k=>{if(!(k in beforePH)){try{localStorage.removeItem(LSP+k)}catch(_){}delete PH[k]}});toast('가져오지 못했어요. 저장 공간이 부족할 수 있어요')}}
+
+/* ---------- timer ---------- */
+const T={r:null,dose:18,run:false,base:0,start:0,idx:-1,raf:0,done:false};
+function speak(text){if(S.set.voice===false)return;fallbackSpeak(text)}
+function fallbackSpeak(text){try{const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function tSteps(){const k=T.r.dose?T.dose/T.r.dose:1;let cum=0;return(T.r.steps||[]).slice().sort((a,b)=>a.t-b.t).map(s=>{const add=Math.round((Number(s.add)||0)*k);cum+=add;return{...s,add,cum}})}
+function tEnd(st){const e=sec(T.r.time);const last=st.length?st[st.length-1].t:0;return e&&e>last?e:last+40}
+function openTimer(id){const r=recipe(id);if(!r)return;closeSheet();Object.assign(T,{r,dose:r.dose||18,run:false,base:0,start:0,idx:-1,done:false});$('#timer').hidden=false;document.body.style.overflow='hidden';drawTimer();if(!(r.steps||[]).length)toast('레시피에 단계가 없어요. 시간만 재요.')}
+function elapsed(){return T.base+(T.run?(performance.now()-T.start)/1000:0)}
+function drawTimer(){const st=tSteps(),end=tEnd(st),t=elapsed();let i=-1;st.forEach((s,j)=>{if(t>=s.t)i=j});const cur=st[i],nx=st[i+1];
+  const segEnd=nx?nx.t:end;const p=cur?Math.min(1,(t-cur.t)/Math.max(1,segEnd-cur.t)):0;
+  const water=T.r.water?Math.round(T.r.water*(T.r.dose?T.dose/T.r.dose:1)):null;
+  $('#timer').innerHTML=`<div class="th"><button data-act="tClose">닫기</button><b>${esc(T.r.name)}</b><button data-act="tVoice" aria-label="음성 안내">${S.set.voice===false?'음성 꺼짐':'음성 켜짐'}</button></div>
+  <div class="dose num"><button data-act="tDose" data-v="-1" aria-label="원두량 줄이기">−</button><span>원두 <b>${esc(T.dose)}g</b>${water?` · 물 ${esc(water)}g`:''}</span><button data-act="tDose" data-v="1" aria-label="원두량 늘리기">+</button></div>
+  <div class="tbody"><div class="clock" id="clk2">${mmss(t)}</div><div class="tstep">${T.done?'추출 끝':cur?esc(cur.name||'붓기'):T.run?'':'준비됐어요'}</div><div class="tpour">${cur&&!T.done?`${cur.add?'+'+esc(cur.add)+'g 부어서 ':''}총 <b class="num">${esc(cur.cum)}g</b>`:T.done?'드립이 끝나면 기록해 보세요':`${st[0]?esc(st[0].name)+' '+esc(st[0].add)+'g부터 시작':''}`}</div><div class="tprog"><i id="tpi" style="width:${Math.round((T.done?1:p)*100)}%"></i></div><div class="tnext">${nx&&!T.done?`다음 ${esc(mmss(nx.t))} · ${esc(nx.name)} → 총 ${esc(nx.cum)}g`:''}</div></div>
+  <div class="tbtns"><button class="round gray" data-act="tReset">재설정</button>${T.done?`<button class="round go" data-act="tLog">기록</button>`:T.run?`<button class="round stop" data-act="tToggle">일시정지</button>`:`<button class="round go" data-act="tToggle">${t>0?'계속':'시작'}</button>`}</div>
+  <div class="tlist">${st.map((s,j)=>`<div class="${j===i&&!T.done?'on':''}"><span class="num">${esc(mmss(s.t))}</span><span>${esc(s.name)}</span><em class="num">${s.add?'+'+esc(s.add)+'g → '+esc(s.cum)+'g':''}</em></div>`).join('')}<div><span class="num">${esc(mmss(end))}</span><span>추출 끝</span><em></em></div></div>`;
+  return{st,end,i}}
+function loop(){if(!T.run)return;const t=elapsed();const st=tSteps(),end=tEnd(st);let i=-1;st.forEach((s,j)=>{if(t>=s.t)i=j});
+  if(i!==T.idx){T.idx=i;const s=st[i];if(s)speak(`${s.name}. ${s.add?s.add+'그램 부어서 총 '+s.cum+'그램':''}`);drawTimer()}
+  if(t>=end){T.run=false;T.base=end;T.done=true;speak('추출이 끝났어요.');drawTimer();return}
+  const c=$('#clk2');if(c)c.textContent=mmss(t);const cur=st[i],nx=st[i+1];const pi=$('#tpi');if(pi&&cur){const se=nx?nx.t:end;pi.style.width=Math.round(Math.min(1,(t-cur.t)/Math.max(1,se-cur.t))*100)+'%'}
+  T.raf=requestAnimationFrame(loop)}
+let wake=null;async function keepAwake(on){try{if(on&&navigator.wakeLock)wake=await navigator.wakeLock.request('screen');else if(!on&&wake){await wake.release();wake=null}}catch(e){}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{const tabB=e.target.closest('[data-tab]');if(tabB){setTab(tabB.dataset.tab);return}
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id,v=el.dataset.v;
+  switch(a){
+    case'close':closeSheet();break;
+    case'newBean':beanForm(null);break;case'editBean':beanForm(id);break;case'bean':beanDetail(id);break;
+    case'newRecipe':recipeForm(null);break;case'editRecipe':recipeForm(id);break;case'recipe':recipeDetail(id);break;
+    case'newBrew':brewForm(null);break;case'editBrew':brewForm(id);break;
+    case'settings':settingsForm();break;
+    case'beanF':S.beanF=v;render();break;case'brewV':S.brewV=v;render();break;
+    case'calD':S.calD=S.calD===v?null:v;render();break;
+    case'calMv':{const m=S.calM;let mm=m.m+Number(v),y=m.y;if(mm<0){mm=11;y--}if(mm>11){mm=0;y++}S.calM={y,m:mm};S.calD=null;render();break}
+    case'segPick':{const g=el.parentElement;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));const inp=g.nextElementSibling;if(inp)inp.value=v;if(sheetKind==='settings'&&inp)settingsLive(inp);brewLive();break}
+    case'beanStatus':{const b=bean(id);if(b&&await save('beans',{...b,status:v})){toast(v==='다 마심'?'다 마신 원두로 옮겼어요':'상태를 바꿨어요');beanDetail(id)}break}
+    case'delBean':if(await ask('이 원두를 삭제할까요? 마신 기록은 남아요.')){const ph=bean(id)?.photo;await del('beans',id);delPhoto(ph);closeSheet();toast('삭제했어요')}break;
+    case'delRecipe':if(await ask('이 레시피를 삭제할까요?')){await del('recipes',id);closeSheet();toast('삭제했어요')}break;
+    case'delBrew':if(await ask('이 기록을 삭제할까요?')){await del('brews',id);closeSheet();toast('삭제했어요')}break;
+    case'addStep':$('#steps').insertAdjacentHTML('beforeend',stepRow());break;
+    case'rmStep':el.closest('.steprow').remove();break;
+    case'sc':{const r=$('#frm').score;r.value=Math.min(100,Math.max(0,Number(r.value)+Number(v)));brewLive();break}
+    case'taste':{const f=$('#frm');let s=[];try{s=JSON.parse(f.tastes.value)}catch(_){}s=s.includes(v)?s.filter(x=>x!==v):[...s,v];f.tastes.value=JSON.stringify(s);tChips();break}
+    case'mv':{const a=S.menu[el.dataset.k];const i=Number(el.dataset.i),j=i+Number(v);if(j<0||j>=a.length)break;[a[i],a[j]]=[a[j],a[i]];saveMenu();reopenSettings();break}
+    case'rmItem':{const k=el.dataset.k,i=Number(el.dataset.i),a=S.menu[k];if(k==='grinders'){if(a.length<=1){toast('그라인더는 하나 이상 있어야 해요');break}if(!await ask(`'${a[i].name}' 그라인더를 지울까요? 이 그라인더로 쓴 기록의 추천 클릭은 계산되지 않아요.`))break}a.splice(i,1);saveMenu();reopenSettings();break}
+    case'addItem':addListItem(el.dataset.k);break;
+    case'addGrinder':S.menu.grinders.push({id:'g'+uid().slice(0,8),name:'새 그라인더',ratio:1,bump:0});saveMenu();reopenSettings();break;
+    case'resetMenu':if(await ask('탭 이름, 그라인더, 목록을 처음 상태로 돌릴까요? 기록은 그대로예요.','초기화')){S.menu=clone(MENU_DEF);saveMenu();reopenSettings();toast('메뉴를 초기화했어요')}break;
+    case'resetAll':if(await ask('원두, 레시피, 기록, 사진을 모두 지울까요? 되돌릴 수 없어요. 먼저 백업해 두세요.','모두 삭제')&&await ask('정말 모두 지울까요?','삭제')){Object.keys(PH).forEach(delPhoto);S.beans=[];S.recipes=[];S.brews=[];persist();closeSheet();render();toast('모든 기록을 지웠어요')}break;
+    case'exportMake':makeBackup();break;
+    case'exportShare':shareBackup();break;
+    case'pasteImport':{const t=$('#pastein').value.trim();if(!t){toast('붙여넣은 내용이 없어요');break}importJSON(t,true);break}
+    case'timer':openTimer(id);break;
+    case'tClose':T.run=false;cancelAnimationFrame(T.raf);keepAwake(false);try{speechSynthesis.cancel()}catch(_){}$('#timer').hidden=true;document.body.style.overflow='';break;
+    case'tToggle':if(T.run){T.base=elapsed();T.run=false;cancelAnimationFrame(T.raf);keepAwake(false)}else{T.start=performance.now();T.run=true;if(T.base===0)T.idx=-1;keepAwake(true);loop()}drawTimer();break;
+    case'tReset':T.run=false;cancelAnimationFrame(T.raf);Object.assign(T,{base:0,idx:-1,done:false});keepAwake(false);drawTimer();break;
+    case'tDose':if(!T.run&&elapsed()===0){T.dose=Math.max(5,T.dose+Number(v));drawTimer()}else toast('시작 전에만 바꿀 수 있어요');break;
+    case'tVoice':{const nv=S.set.voice===false;S.set={...S.set,voice:nv};saveSettings(S.set);drawTimer();if(nv)speak('음성 안내를 켰어요');break}
+    case'tLog':{const r=T.r,dose=T.dose;$('#timer').hidden=true;document.body.style.overflow='';keepAwake(false);brewForm(null,{recipeId:r.id,dose,water:r.water&&r.dose?Math.round(r.water*dose/r.dose):r.water,temp:r.temp});break}
+  }
+});
+$('#gear').onclick=settingsForm;
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#ask').hidden)return;if(!$('#sheet').hidden)closeSheet()}});
+document.addEventListener('submit',e=>{e.preventDefault();submitForm(e.target)});
+document.addEventListener('input',e=>{const f=e.target.form;if(f&&f.dataset.kind==='brew')brewLive()});
+document.addEventListener('change',e=>{const t=e.target;if(sheetKind==='settings'&&t.form&&t.form.dataset.kind==='settings'&&!t.type.match(/file/)&&t.id!=='pastein'&&!t.id.startsWith('add-')){settingsLive(t);return}if(t.id==='phin')onPhotos([...t.files]);if(t.id==='csvin')importCSV([...t.files]);if(t.id==='jsonin'&&t.files[0])t.files[0].text().then(x=>importJSON(x,false));const f=t.form;if(f&&f.dataset.kind==='brew'){if(t.name==='recipeId'){const r=recipe(t.value);if(r){if(r.dose)f.dose.value=r.dose;if(r.water)f.water.value=r.water;if(r.temp)f.temp.value=r.temp}}if(t.name==='beanId')tChips();brewLive()}});
+document.addEventListener('keydown',e=>{if(e.target.id&&e.target.id.startsWith('add-')&&e.key==='Enter'){e.preventDefault();addListItem(e.target.id.slice(4));return}if(e.target.form&&e.target.form.dataset.kind==='settings'&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.target.id==='tadd'&&e.key==='Enter'){e.preventDefault();const val=e.target.value.trim();if(!val)return;const f=$('#frm');let s=[];try{s=JSON.parse(f.tastes.value)}catch(_){}if(!s.includes(val))s.push(val);f.tastes.value=JSON.stringify(s);e.target.value='';tChips()}});
+addEventListener('hashchange',()=>setTab(location.hash.slice(1),false));
+
+/* ---------- start ---------- */
+function start(d){d=d||{};S.tab=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(d.tab||'home');S.beanF=d.beanF||S.beanF;S.brewV=d.brewV||S.brewV;boot()}
+start({});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
